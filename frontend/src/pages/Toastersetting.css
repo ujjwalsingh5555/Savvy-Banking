@@ -1,0 +1,126 @@
+.custom-toast {
+  width: 350px;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1e293b;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  font-family: Arial, Helvetica, sans-serif;
+
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.toast-hidden {
+  opacity: 0;
+}
+
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.toast-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #64748b;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.toast-message {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.toast-close {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.toast-close:hover {
+  background: rgba(0, 0, 0, 0.07);
+}
+
+.toast-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.toast-progress-track {
+  height: 4px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.toast-progress {
+  width: 100%;
+  height: 100%;
+  background: #64748b;
+  transform-origin: left;
+  animation: toast-countdown linear forwards;
+}
+
+@keyframes toast-countdown {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Success toast */
+.toast-success {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.toast-success .toast-icon,
+.toast-success .toast-progress {
+  background: #16a34a;
+}
+
+/* Error toast */
+.toast-error {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.toast-error .toast-icon,
+.toast-error .toast-progress {
+  background: #dc2626;
+}

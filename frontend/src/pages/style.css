@@ -1,0 +1,474 @@
+/* Admin page ka layout */
+.admin-layout {
+  --sidebar-width: 314px;
+  min-height: 100dvh;
+  background: #f5f7f6;
+}
+
+.admin-layout > .main {
+  min-width: 0;
+  min-height: 100dvh;
+  margin-left: var(--sidebar-width);
+}
+
+.admin-layout .content {
+  padding: 28px;
+}
+
+/* Sidebar ke common colors aur font */
+.admin-layout .sidebar {
+  --sidebar-bg: #14211b;
+  --panel-bg: #1b2822;
+  --border-color: #2a3a32;
+  --text-color: #edf4ef;
+  --muted-color: #a0b0a7;
+  --mint-color: #55d8b2;
+
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  overflow: hidden;
+  transform: none;
+  border-right: 1px solid var(--border-color);
+  background: var(--sidebar-bg);
+  color: var(--text-color);
+  font: 500 14px/1.4 "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.admin-layout .sidebar,
+.admin-layout .sidebar * {
+  box-sizing: border-box;
+}
+
+.admin-layout .sidebar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.admin-layout .sidebar button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-layout .sidebar :focus-visible {
+  outline: 2px solid var(--mint-color);
+  outline-offset: -2px;
+}
+
+/* Logo */
+.admin-layout .sidebar .brand {
+  display: flex;
+  flex: 0 0 76px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.admin-layout .sidebar .brand > span {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #eafbf5;
+  border-radius: 11px;
+  background: #215044;
+  color: #78e2c4;
+}
+
+.admin-layout .sidebar .brand strong {
+  color: #fff;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.admin-layout .sidebar .brand strong span {
+  margin-left: 5px;
+  color: #93e7ce;
+  font-weight: 600;
+}
+
+/* Favorites aur menu isi area mein scroll karte hain */
+.admin-layout .sidebar .nav-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 15px 16px;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #9caaa3 transparent;
+}
+
+.admin-layout .sidebar .favorites-section {
+  margin-bottom: 20px;
+}
+
+.admin-layout .sidebar .workspace {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 7px 24px;
+  color: var(--muted-color);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-layout .sidebar .favorites-count {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  border: 1px solid #35443d;
+  border-radius: 50%;
+  background: #293730;
+  color: var(--text-color);
+  font-size: 12px;
+}
+
+.admin-layout .sidebar .shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+  padding: 0;
+  border: 0;
+}
+
+.admin-layout .sidebar .favorite-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 98px;
+  padding: 10px 5px;
+  border: 1px solid #22322a;
+  border-radius: 6px;
+  background: var(--panel-bg);
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.admin-layout .sidebar .favorite-link:hover,
+.admin-layout .sidebar .favorite-active {
+  border-color: #245043;
+  background: #193a30;
+  color: #fff;
+}
+
+.admin-layout .sidebar .favorite-link > i {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border: 1px solid #ffffff25;
+  border-radius: 7px;
+  color: #fff;
+  box-shadow: 0 5px 14px #0003;
+}
+
+.admin-layout .sidebar .shortcuts .teal {
+  background: linear-gradient(145deg, #23987c, #14604f);
+}
+
+.admin-layout .sidebar .shortcuts .blue {
+  background: linear-gradient(145deg, #3f83ad, #215478);
+}
+
+.admin-layout .sidebar .shortcuts .gold {
+  background: linear-gradient(145deg, #e9a437, #9a6410);
+}
+
+.admin-layout .sidebar .shortcuts .rose {
+  background: linear-gradient(145deg, #dc605c, #94312f);
+}
+
+.admin-layout .sidebar .favorite-star {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  color: #f9ac43;
+  fill: none;
+}
+
+.admin-layout .sidebar .favorite-active .favorite-star {
+  fill: currentColor;
+}
+
+.admin-layout .sidebar .favorites-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  margin-top: 9px;
+  padding: 9px;
+  border: 1px solid #318574;
+  border-radius: 5px;
+  background: #14251e;
+  color: var(--mint-color);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-layout .sidebar .favorites-toggle:hover {
+  background: #1c352b;
+}
+
+.admin-layout .sidebar .rotated {
+  transform: rotate(180deg);
+}
+
+.admin-layout .sidebar .chevron-closed {
+  transform: rotate(-90deg);
+}
+
+/* Main links aur Dashboards dropdown */
+.admin-layout .sidebar .nav-group + .nav-group {
+  margin-top: 20px;
+}
+
+.admin-layout .sidebar .nav-group > small {
+  display: block;
+  margin: 0 17px 10px;
+  color: var(--muted-color);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.admin-layout .sidebar .nav-item,
+.admin-layout .sidebar .submenu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 15px;
+  text-align: left;
+}
+
+.admin-layout .sidebar .nav-item > span:first-of-type,
+.admin-layout .sidebar .submenu-item > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-layout .sidebar .nav-item > svg {
+  flex-shrink: 0;
+}
+
+.admin-layout .sidebar .nav-item:hover,
+.admin-layout .sidebar .nav-item.selected,
+.admin-layout .sidebar .submenu-item:hover {
+  background: #20382d;
+}
+
+.admin-layout .sidebar .dashboard-submenu {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0 8px 31px;
+  padding-left: 19px;
+  border-left: 1px dashed #4a5b51;
+}
+
+.admin-layout .sidebar .submenu-item {
+  position: relative;
+}
+
+.admin-layout .sidebar .submenu-active,
+.admin-layout .sidebar .submenu-active:hover {
+  border-color: #51472a;
+  background: #39351f;
+  color: #fff;
+  font-weight: 700;
+}
+
+.admin-layout .sidebar .submenu-active::before {
+  position: absolute;
+  top: 50%;
+  left: -23px;
+  width: 6px;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: #d8a741;
+  box-shadow: 0 0 0 5px #d8a74125;
+  content: "";
+}
+
+.admin-layout .sidebar .new-badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #fff5e4;
+  color: #a0461b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.admin-layout .sidebar .dot {
+  flex: 0 0 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint-color);
+}
+
+/* Storage aur profile scroll area ke bahar rehte hain */
+.admin-layout .sidebar .sidebar-bottom {
+  flex-shrink: 0;
+  padding: 0 15px 12px;
+  background: var(--sidebar-bg);
+}
+
+.admin-layout .sidebar .storage,
+.admin-layout .sidebar .profile {
+  padding: 13px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--panel-bg);
+}
+
+.admin-layout .sidebar .storage > span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-weight: 700;
+}
+
+.admin-layout .sidebar .storage > span b {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-layout .sidebar .storage > div {
+  height: 8px;
+  margin: 10px 0;
+  border-radius: 20px;
+  background: #34423b;
+}
+
+.admin-layout .sidebar .storage > div > i {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3abb9c, #d5a323);
+}
+
+.admin-layout .sidebar .storage small {
+  color: var(--mint-color);
+  font-size: 12px;
+}
+
+.admin-layout .sidebar .profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.admin-layout .sidebar .profile > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-layout .sidebar .profile strong,
+.admin-layout .sidebar .profile small {
+  display: block;
+}
+
+.admin-layout .sidebar .profile small {
+  color: var(--muted-color);
+  font-size: 12px;
+}
+
+.admin-layout .sidebar .profile > svg {
+  flex-shrink: 0;
+}
+
+.admin-layout .sidebar .avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2px solid #ffca79;
+  border-radius: 50%;
+  background: #ad7132;
+  color: #fff5e7;
+  font-weight: 800;
+}
+
+/* Chhoti screen par sidebar aur content dono ko jagah milegi */
+@media (max-width: 600px) {
+  .admin-layout {
+    --sidebar-width: min(240px, 58vw);
+  }
+
+  .admin-layout .sidebar .brand {
+    gap: 7px;
+    padding: 0 10px;
+  }
+
+  .admin-layout .sidebar .brand strong {
+    font-size: 16px;
+  }
+
+  .admin-layout .sidebar .brand > span {
+    width: 30px;
+    height: 30px;
+  }
+
+  .admin-layout .sidebar .nav-scroll,
+  .admin-layout .sidebar .sidebar-bottom {
+    padding-inline: 8px;
+  }
+
+  .admin-layout .sidebar .favorite-link {
+    min-height: 82px;
+    font-size: 11px;
+  }
+
+  .admin-layout .sidebar .favorite-link > i {
+    width: 34px;
+    height: 34px;
+  }
+
+  .admin-layout .sidebar .dashboard-submenu {
+    margin-left: 12px;
+    padding-left: 12px;
+  }
+
+  .admin-layout .sidebar .submenu-active::before {
+    left: -16px;
+  }
+
+  .admin-layout .sidebar .nav-item,
+  .admin-layout .sidebar .submenu-item {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+
+  .admin-layout .content {
+    padding: 14px;
+    overflow-wrap: anywhere;
+  }
+}
