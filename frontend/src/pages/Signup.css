@@ -1,399 +1,1324 @@
+/* ==========================================
+
+   SAVVY BANKING - SIGNUP PAGE
+
+   Premium Emerald Green & White Theme
+
+   ========================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* ==========================================
+
+   1. GLOBAL SIGNUP STYLES
+
+   ========================================== */
+
+.create-page,
+
+.create-page * {
+
+  box-sizing: border-box;
+
+}
+
 .create-page {
+
+  --primary: #168669;
+
+  --primary-dark: #11664f;
+
+  --text-main: #213449;
+
+  --text-muted: #758797;
+
+  --border: #e0e7e5;
+
   display: grid;
+
   grid-template-columns: 1fr 1fr;
+
+  width: 100%;
+
   min-height: 100vh;
-  background: white;
-  color: #20374b;
+
+  background: #ffffff;
+
+  color: var(--text-main);
+
+  font-family: "DM Sans", "Inter", sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+
 }
-.create-intro {
+
+/* ==========================================
+
+   2. LEFT INTRODUCTION SECTION
+
+   ========================================== */
+
+.create-page .create-intro {
+
+  position: relative;
+
   display: flex;
+
   align-items: center;
+
   justify-content: center;
-  padding: 70px 50px;
-  background-color: #104c3e;
+
+  min-width: 0;
+
+  min-height: 100vh;
+
+  padding: 70px 55px;
+
+  color: #ffffff;
+
+  background:
+
+    radial-gradient(
+
+      circle at 15% 12%,
+
+      rgba(44, 183, 137, 0.20),
+
+      transparent 42%
+
+    ),
+
+    linear-gradient(
+
+      145deg,
+
+      #136b58 0%,
+
+      #0d5749 52%,
+
+      #093f36 100%
+
+    );
+
+  overflow: hidden;
+
+}
+
+/* Subtle dot pattern */
+
+.create-page .create-intro::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
   background-image:
-    radial-gradient(circle, #a0d6b963 0.65px, transparent 0.9px),
-    linear-gradient(125deg, #126751, #0b3b31);
-  background-size:
-    28px 28px,
-    auto;
-  min-height: 100vh;
+
+    radial-gradient(
+
+      rgba(255, 255, 255, 0.11) 1px,
+
+      transparent 1px
+
+    );
+
+  background-size: 28px 28px;
+
+  opacity: 0.65;
+
+  pointer-events: none;
+
 }
-.create-intro-content {
+
+.create-page .create-intro::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 420px;
+
+  height: 420px;
+
+  border-radius: 50%;
+
+  right: -240px;
+
+  bottom: -230px;
+
+  background: rgba(70, 198, 145, 0.08);
+
+  filter: blur(12px);
+
+  pointer-events: none;
+
+}
+
+.create-page .create-intro-content {
+
+  position: relative;
+
+  z-index: 2;
+
   width: 100%;
-  max-width: 485px;
+
+  max-width: 510px;
+
+  margin: 0 auto;
+
 }
-.setup-progress {
+
+/* ==========================================
+
+   3. SETUP PROGRESS HEADING
+
+   ========================================== */
+
+.create-page .setup-progress {
+
   display: flex;
+
   align-items: center;
-  gap: 20px;
-  background: #f1f6f3;
-  border: 1px solid #d8e5dd;
-  border-radius: 6px;
-  padding: 25px;
-  margin-bottom: 13px;
-  box-shadow: 0 2px 4px #06271b14;
-}
-.setup-ring {
-  width: 66px;
-  height: 66px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: conic-gradient(#168b6a 0deg 95deg, #dfe6e2 95deg 360deg);
-  transform: rotate(-2deg);
-}
-.setup-ring span {
-  width: 55px;
-  height: 55px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #f1f6f3;
-  color: #405974;
-  font-size: 15px;
-  font-weight: 550;
-  transform: rotate(2deg);
-}
-.setup-progress h2 {
-  font-size: 14px;
-  font-weight: 500;
-  margin: 0 0 8px;
-  color: #38546c;
-}
-.setup-progress p {
-  font-size: 11px;
-  color: #6b8790;
-  margin: 0;
-  line-height: 1.7;
-}
-.setup-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-}
-.setup-card {
-  border: 1px solid #d4e8da;
-  border-radius: 5px;
-  padding: 18px;
-  background: #f1f6f3;
-  min-height: 135px;
-}
-.setup-card > span {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  background: #d2f0e3;
-  color: #166e57;
-  border-radius: 5px;
-  margin-bottom: 15px;
-}
-.setup-card h3 {
-  font-size: 13px;
-  font-weight: 500;
-  margin: 0 0 8px;
-  color: #35546a;
-}
-.setup-card p {
-  font-size: 10px;
-  color: #6d8991;
-  line-height: 1.6;
-  margin: 0;
-}
-.setup-pending {
-  background: #e5f2ec9e;
-  border-color: #c6e3d2;
-}
-.setup-pending > span {
-  background: #f2f6f4;
-  color: #547082;
-}
-.setup-pending h3 {
-  color: #476775;
-}
-.setup-pending p {
-  color: #527684;
-}
-.create-intro-content > h1 {
-  font-size: 27px;
-  letter-spacing: -0.8px;
-  color: white;
-  font-weight: 650;
-  margin: 28px 0 20px;
-}
-.create-benefits {
-  display: flex;
-  align-items: center;
+
   gap: 17px;
-  font-size: 12px;
-  color: #d4e9df;
+
+  margin-bottom: 37px;
+
 }
-.create-benefits i {
-  height: 16px;
-  border-left: 1px solid #91b8a5;
-}
-.setup-preview-note {
-  display: block;
-  font-size: 9px;
-  color: #99c4ae;
-  margin-top: 20px;
-}
-.create-form-side {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 55px 48px;
-}
-.create-form-content {
-  width: 100%;
-  max-width: 485px;
-}
-.create-form-content .auth-brand {
-  margin-bottom: 40px;
-}
-.create-form-content .auth-heading h1 {
-  font-size: 25px;
-}
-.create-form-content .auth-heading p {
-  margin-bottom: 27px;
-}
-.create-step {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 30px;
-}
-.step-track {
-  display: flex;
-  gap: 8px;
-  flex: 1;
-}
-.step-track i {
-  height: 5px;
-  background: #e2e7e4;
-  border-radius: 4px;
-  flex: 1;
-}
-.step-track i:first-child {
-  background: #199e7b;
-}
-.create-step > span {
-  font-size: 11px;
-  color: #70878a;
-  white-space: nowrap;
-}
-.create-name-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.create-form-content .auth-input {
-  min-height: 47px;
-}
-.create-password-field {
-  margin-bottom: 12px;
-}
-.password-strength {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 22px;
-}
-.password-strength > div {
-  display: flex;
-  gap: 6px;
-  flex: 1;
-}
-.password-strength i {
-  flex: 1;
-  height: 4px;
-  border-radius: 3px;
-  background: #e1e7e3;
-}
-.password-strength .filled {
-  background: #1b9f73;
-}
-.password-strength.strength-1 .filled {
-  background: #d8795f;
-}
-.password-strength.strength-2 .filled {
-  background: #cca34f;
-}
-.password-strength span {
-  font-size: 10px;
-  color: #5a8170;
-  white-space: nowrap;
-}
-.create-agreement {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 11px;
-  color: #83949a;
-  line-height: 1.8;
-  margin: 0 0 20px;
-}
-.create-agreement input {
-  accent-color: #158567;
-  margin: 3px 0 0;
-  width: 15px;
-  height: 15px;
+
+.create-page .setup-ring {
+
+  width: 64px;
+
+  height: 64px;
+
   flex-shrink: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  border: 1px solid rgba(255,255,255,0.23);
+
+  border-radius: 17px;
+
+  background: rgba(255,255,255,0.10);
+
+  box-shadow: 0 8px 24px rgba(0,0,0,0.09);
+
 }
-.create-agreement button {
-  border: 0;
-  background: none;
-  padding: 0 3px;
-  color: #03735c;
-  font-size: 11px;
-  display: inline;
+
+.create-page .setup-ring > span {
+
+  width: 46px;
+
+  height: 46px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 12px;
+
+  color: #ffffff;
+
+  background: rgba(255,255,255,0.13);
+
 }
-.create-form-content .auth-switch {
-  margin-top: 28px;
+
+.create-page .setup-progress h2 {
+
+  margin: 0 0 5px;
+
+  color: #ffffff;
+
+  font-size: 19px;
+
+  font-weight: 800;
+
+  letter-spacing: -0.5px;
+
+  line-height: 1.4;
+
 }
-.create-form-content .auth-switch > a {
-  color: #05765c;
-  text-decoration: none;
+
+.create-page .setup-progress p {
+
+  margin: 0;
+
+  color: #b7dfd2;
+
+  font-size: 13px;
+
+  font-weight: 400;
+
 }
-.create-demo-note {
-  color: #a3afa9;
-  font-size: 9px;
-  text-align: center;
-  margin: 22px 0 0;
+
+/* ==========================================
+
+   4. FOUR SETUP CARDS
+
+   ========================================== */
+
+.create-page .setup-grid {
+
+  display: grid;
+
+  grid-template-columns:
+
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+
+  margin-bottom: 42px;
+
 }
-.create-preview-link {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 9px;
-  text-decoration: none;
-  color: #08745a;
+
+.create-page .setup-card {
+
+  min-height: 164px;
+
+  padding: 21px 19px;
+
+  border: 1px solid rgba(255,255,255,0.17);
+
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.09);
+
+  box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+
+  backdrop-filter: blur(9px);
+
+  transition:
+
+    transform 0.2s ease,
+
+    background 0.2s ease,
+
+    border-color 0.2s ease;
+
 }
-.create-page .modal h2 {
-  font-size: 23px;
+
+.create-page .setup-card:hover {
+
+  transform: translateY(-3px);
+
+  background: rgba(255,255,255,0.14);
+
+  border-color: rgba(255,255,255,0.32);
+
 }
-.create-page .modal p {
+
+/* Icon container */
+
+.create-page .setup-card > span {
+
+  width: 39px;
+
+  height: 39px;
+
+  display: grid;
+
+  place-items: center;
+
+  margin-bottom: 17px;
+
+  border-radius: 10px;
+
+  color: #c4ffe5;
+
+  background: rgba(77,218,164,0.16);
+
+}
+
+.create-page .setup-card h3 {
+
+  margin: 0 0 8px;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  color: #ffffff;
+
+}
+
+.create-page .setup-card p {
+
+  margin: 0;
+
   font-size: 12px;
-  color: #829388;
-  line-height: 1.8;
+
+  line-height: 1.7;
+
+  color: #b9d8ce;
+
 }
-@media (min-width: 1600px) {
-  .create-intro-content,
-  .create-form-content {
-    max-width: 525px;
-  }
-  .setup-progress {
-    padding: 27px;
-  }
-  .setup-ring {
-    width: 75px;
-    height: 75px;
-  }
-  .setup-ring span {
-    width: 63px;
-    height: 63px;
-  }
-  .setup-progress h2 {
-    font-size: 16px;
-  }
-  .setup-progress p {
-    font-size: 13px;
-  }
-  .setup-card {
-    min-height: 147px;
-    padding: 20px;
-  }
-  .setup-card h3 {
-    font-size: 15px;
-  }
-  .setup-card p {
-    font-size: 12px;
-  }
-  .create-intro-content > h1 {
-    font-size: 31px;
-  }
-  .create-benefits {
-    font-size: 14px;
-  }
-  .create-form-content .auth-heading h1 {
-    font-size: 28px;
-  }
-  .create-form-content .auth-input {
-    min-height: 51px;
-  }
-  .create-agreement,
-  .create-agreement button {
-    font-size: 13px;
-  }
-  .create-step > span {
-    font-size: 12px;
-  }
+
+/* Pending cards */
+
+.create-page .setup-card.setup-pending {
+
+  background: rgba(255,255,255,0.045);
+
+  border-color: rgba(255,255,255,0.11);
+
 }
-@media (max-width: 1050px) {
-  .create-intro {
-    padding: 50px 30px;
-  }
-  .create-form-side {
+
+.create-page .setup-pending > span {
+
+  background: rgba(255,255,255,0.09);
+
+  color: #b8d9cc;
+
+}
+
+/* ==========================================
+
+   5. INTRO BOTTOM HEADING
+
+   ========================================== */
+
+.create-page .create-intro-content > h1 {
+
+  margin: 0 0 18px;
+
+  color: #ffffff;
+
+  font-size: clamp(27px, 2.5vw, 39px);
+
+  font-weight: 800;
+
+  line-height: 1.24;
+
+  letter-spacing: -1.15px;
+
+}
+
+.create-page .create-benefits {
+
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 11px;
+
+}
+
+.create-page .create-benefits span {
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  color: #c0e5d8;
+
+}
+
+.create-page .create-benefits i {
+
+  width: 4px;
+
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: #71c9a8;
+
+}
+
+/* ==========================================
+
+   6. RIGHT SIDE FORM SECTION
+
+   ========================================== */
+
+.create-page .create-form-side {
+
+  min-width: 0;
+
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 55px 45px;
+
+  background: #ffffff;
+
+}
+
+.create-page .create-form-content {
+
+  width: 100%;
+
+  max-width: 465px;
+
+  margin: 0 auto;
+
+}
+
+/* ==========================================
+
+   7. BRAND LOGO
+
+   ========================================== */
+
+.create-page .auth-brand {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  margin-bottom: 44px;
+
+  text-decoration: none;
+
+  color: #141d22;
+
+}
+
+.create-page .auth-brand > span {
+
+  width: 51px;
+
+  height: 51px;
+
+  display: grid;
+
+  place-items: center;
+
+  background: #e6f6ee;
+
+  color: #137a60;
+
+  border: 2px solid #193d33;
+
+  border-radius: 12px;
+
+  transform: rotate(-5deg);
+
+}
+
+.create-page .auth-brand > span svg {
+
+  transform: rotate(5deg);
+
+}
+
+.create-page .auth-brand strong {
+
+  font-size: 25px;
+
+  font-weight: 800;
+
+  letter-spacing: -1px;
+
+  white-space: nowrap;
+
+}
+
+.create-page .auth-brand em {
+
+  font-style: normal;
+
+  color: #2abb8b;
+
+}
+
+/* ==========================================
+
+   8. FORM HEADING
+
+   ========================================== */
+
+.create-page .auth-heading {
+
+  margin-bottom: 29px;
+
+}
+
+.create-page .auth-heading h1 {
+
+  margin: 0 0 7px;
+
+  font-size: 29px;
+
+  font-weight: 800;
+
+  letter-spacing: -0.9px;
+
+  line-height: 1.3;
+
+  color: #203246;
+
+}
+
+.create-page .auth-heading p {
+
+  margin: 0;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+
+  color: #7a8c9c;
+
+}
+
+/* ==========================================
+
+   9. FORM LAYOUT
+
+   ========================================== */
+
+.create-page .create-form-content form {
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+
+}
+
+/* Name Row */
+
+.create-page .create-name-row {
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: 15px;
+
+  width: 100%;
+
+}
+
+/* ==========================================
+
+   10. INPUT FIELDS
+
+   ========================================== */
+
+.create-page .auth-field {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 9px;
+
+  min-width: 0;
+
+  width: 100%;
+
+}
+
+.create-page .auth-field label {
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.55px;
+
+  color: #677b89;
+
+  text-transform: uppercase;
+
+}
+
+/* Input wrapper */
+
+.create-page .auth-input {
+
+  width: 100%;
+
+  min-height: 51px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 0 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #dce5e4;
+
+  border-radius: 7px;
+
+  transition:
+
+    border-color 0.2s ease,
+
+    box-shadow 0.2s ease,
+
+    background 0.2s ease;
+
+}
+
+/* Input focus */
+
+.create-page .auth-input:focus-within {
+
+  border-color: #17896d;
+
+  box-shadow:
+
+    0 0 0 3px rgba(22,134,105,0.10);
+
+  background: #ffffff;
+
+}
+
+/* Input icons */
+
+.create-page .auth-input > svg {
+
+  flex-shrink: 0;
+
+  color: #81959a;
+
+}
+
+/* Actual input */
+
+.create-page .auth-input input {
+
+  flex: 1;
+
+  min-width: 0;
+
+  width: 100%;
+
+  height: 49px;
+
+  padding: 0;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: #263c4d;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+}
+
+.create-page .auth-input input::placeholder {
+
+  color: #a1afb9;
+
+  font-weight: 400;
+
+}
+
+.create-page .auth-input input:disabled {
+
+  cursor: not-allowed;
+
+  opacity: 0.6;
+
+}
+
+/* Password eye button */
+
+.create-page .auth-input button {
+
+  display: grid;
+
+  place-items: center;
+
+  width: 29px;
+
+  height: 29px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  color: #8295a0;
+
+  background: transparent;
+
+  border: 0;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+
+  transition:
+
+    color 0.2s,
+
+    background 0.2s;
+
+}
+
+.create-page .auth-input button:hover {
+
+  color: #147c61;
+
+  background: #edf7f2;
+
+}
+
+/* ==========================================
+
+   11. PASSWORD STRENGTH
+
+   ========================================== */
+
+.create-page .password-strength {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 9px;
+
+  margin-top: -8px;
+
+}
+
+.create-page .password-strength > div {
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 7px;
+
+}
+
+.create-page .password-strength i {
+
+  display: block;
+
+  height: 5px;
+
+  background: #e8edeb;
+
+  border-radius: 10px;
+
+  transition: background 0.2s;
+
+}
+
+.create-page .password-strength span {
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  color: #83939a;
+
+}
+
+/* Weak */
+
+.create-page .strength-1 i.filled {
+
+  background: #e66b63;
+
+}
+
+.create-page .strength-1 span {
+
+  color: #d95c55;
+
+}
+
+/* Fair */
+
+.create-page .strength-2 i.filled {
+
+  background: #e6a644;
+
+}
+
+.create-page .strength-2 span {
+
+  color: #bd872c;
+
+}
+
+/* Good */
+
+.create-page .strength-3 i.filled {
+
+  background: #71b89d;
+
+}
+
+.create-page .strength-3 span {
+
+  color: #438b6d;
+
+}
+
+/* Strong */
+
+.create-page .strength-4 i.filled {
+
+  background: #168669;
+
+}
+
+.create-page .strength-4 span {
+
+  color: #168669;
+
+}
+
+/* ==========================================
+
+   12. CREATE ACCOUNT BUTTON
+
+   ========================================== */
+
+.create-page .auth-submit {
+
+  width: 100%;
+
+  min-height: 49px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-top: 7px;
+
+  border: none;
+
+  border-radius: 7px;
+
+  background:
+
+    linear-gradient(
+
+      180deg,
+
+      #219a78 0%,
+
+      #146b55 100%
+
+    );
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+
+    0 10px 23px rgba(22,120,90,0.16);
+
+  transition:
+
+    transform 0.2s ease,
+
+    box-shadow 0.2s ease,
+
+    filter 0.2s ease;
+
+}
+
+.create-page .auth-submit:hover:not(:disabled) {
+
+  transform: translateY(-1px);
+
+  filter: brightness(1.05);
+
+  box-shadow:
+
+    0 13px 27px rgba(22,120,90,0.22);
+
+}
+
+.create-page .auth-submit:active:not(:disabled) {
+
+  transform: translateY(0);
+
+}
+
+.create-page .auth-submit:disabled {
+
+  opacity: 0.7;
+
+  cursor: not-allowed;
+
+}
+
+/* ==========================================
+
+   13. SIGN IN LINK
+
+   ========================================== */
+
+.create-page .auth-switch {
+
+  margin-top: 28px;
+
+  text-align: center;
+
+  color: #84939a;
+
+  font-size: 13px;
+
+}
+
+.create-page .auth-switch a {
+
+  text-decoration: none;
+
+  color: #128066;
+
+  font-weight: 700;
+
+}
+
+.create-page .auth-switch a:hover {
+
+  text-decoration: underline;
+
+}
+
+/* ==========================================
+
+   14. ACCESSIBILITY
+
+   ========================================== */
+
+.create-page a:focus-visible,
+
+.create-page button:focus-visible {
+
+  outline: 3px solid rgba(22,134,105,0.40);
+
+  outline-offset: 3px;
+
+}
+
+/* ==========================================
+
+   15. TABLET RESPONSIVE
+
+   ========================================== */
+
+@media (max-width: 1100px) {
+
+  .create-page .create-intro {
+
     padding: 45px 30px;
+
   }
-  .setup-progress {
-    padding: 20px;
-    gap: 13px;
+
+  .create-page .create-form-side {
+
+    padding: 45px 30px;
+
   }
-  .setup-card {
-    padding: 15px;
+
+  .create-page .setup-grid {
+
+    gap: 11px;
+
   }
-  .create-benefits {
-    font-size: 10px;
-    gap: 10px;
+
+  .create-page .setup-card {
+
+    padding: 17px 14px;
+
   }
-  .create-intro-content > h1 {
-    font-size: 25px;
+
+  .create-page .setup-progress h2 {
+
+    font-size: 17px;
+
   }
+
+  .create-page .auth-brand {
+
+    margin-bottom: 32px;
+
+  }
+
 }
-@media (max-width: 740px) {
+
+/* ==========================================
+
+   16. MOBILE RESPONSIVE
+
+   ========================================== */
+
+@media (max-width: 850px) {
+
   .create-page {
-    display: flex;
-    flex-direction: column;
+
+    grid-template-columns: 1fr;
+
   }
-  .create-form-side {
-    order: -1;
-    padding: 35px 24px;
-    min-height: 100vh;
-  }
-  .create-intro {
+
+  /* Form shows first on mobile */
+
+  .create-page .create-form-side {
+
+    order: 1;
+
     min-height: auto;
-    padding: 45px 24px;
+
+    padding: 45px 24px 55px;
+
   }
-  .create-form-content,
-  .create-intro-content {
-    max-width: 480px;
+
+  .create-page .create-intro {
+
+    order: 2;
+
+    min-height: auto;
+
+    padding: 55px 25px;
+
   }
-  .create-form-content .auth-brand {
-    margin-bottom: 35px;
+
+  .create-page .create-form-content {
+
+    max-width: 500px;
+
   }
-  .create-name-row {
-    gap: 10px;
+
+  .create-page .create-intro-content {
+
+    max-width: 500px;
+
   }
-  .create-name-row .auth-input {
-    padding: 0 10px;
+
+  .create-page .auth-brand {
+
+    margin-bottom: 34px;
+
   }
-  .create-name-row input {
+
+}
+
+/* ==========================================
+
+   17. SMALL MOBILE RESPONSIVE
+
+   ========================================== */
+
+@media (max-width: 520px) {
+
+  .create-page .create-form-side {
+
+    padding: 34px 19px 45px;
+
+  }
+
+  .create-page .auth-brand strong {
+
+    font-size: 21px;
+
+  }
+
+  .create-page .auth-brand > span {
+
+    width: 45px;
+
+    height: 45px;
+
+  }
+
+  .create-page .auth-heading h1 {
+
+    font-size: 26px;
+
+  }
+
+  .create-page .auth-heading p {
+
     font-size: 13px;
+
   }
-  .create-step {
-    margin-bottom: 25px;
+
+  .create-page .create-form-content form {
+
+    gap: 18px;
+
   }
-  .create-form-content .auth-switch {
+
+  .create-page .auth-input {
+
+    min-height: 48px;
+
+  }
+
+  .create-page .auth-input input {
+
+    height: 46px;
+
+  }
+
+  .create-page .create-intro {
+
+    padding: 45px 18px;
+
+  }
+
+  .create-page .setup-progress {
+
+    gap: 12px;
+
+    margin-bottom: 27px;
+
+  }
+
+  .create-page .setup-ring {
+
+    width: 53px;
+
+    height: 53px;
+
+  }
+
+  .create-page .setup-grid {
+
+    gap: 10px;
+
+    margin-bottom: 33px;
+
+  }
+
+  .create-page .setup-card {
+
+    min-height: 160px;
+
+    padding: 15px 12px;
+
+  }
+
+  .create-page .setup-card h3 {
+
     font-size: 12px;
+
   }
-  .create-benefits {
+
+  .create-page .setup-card p {
+
     font-size: 11px;
+
   }
-  .create-agreement {
+
+  .create-page .create-intro-content > h1 {
+
+    font-size: 27px;
+
+  }
+
+  .create-page .create-benefits {
+
+    gap: 8px;
+
+  }
+
+  .create-page .create-benefits span {
+
     font-size: 11px;
+
   }
-  
+
+}
+
+/* ==========================================
+
+   END OF SIGNUP CSS
+
+   ========================================== */
+
+/* ==========================================
+   18. CUSTOM ROLE DROPDOWN - GREEN THEME
+   Only role field modified; other CSS unchanged
+   ========================================== */
+.create-page .role-field { position: relative; }
+.create-page .role-required { color: #df625b; margin-left: 3px; }
+.create-page .custom-role-dropdown { width: 100%; position: relative; }
+.create-page .custom-role-trigger {
+  width: 100%; min-height: 51px; display: flex; align-items: center;
+  gap: 12px; padding: 0 14px; background: #fff;
+  border: 1px solid #dce5e4; border-radius: 7px;
+  font-family: inherit; font-size: 14px; text-align: left;
+  cursor: pointer; transition: border-color .2s ease,box-shadow .2s ease;
+}
+.create-page .custom-role-trigger:hover { border-color: #9acdbb; }
+.create-page .custom-role-trigger.role-open,
+.create-page .custom-role-trigger:focus-visible {
+  outline: none; border-color: #17896d;
+  box-shadow: 0 0 0 3px rgba(22,134,105,.10);
+}
+.create-page .custom-role-trigger .role-icon { flex-shrink: 0; color: #81959a; }
+.create-page .role-placeholder,
+.create-page .role-selected { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.create-page .role-placeholder { color: #a1afb9; }
+.create-page .role-selected { color: #263c4d; font-weight: 500; }
+.create-page .role-arrow { color: #168669; flex-shrink: 0; transition: transform .2s ease; }
+.create-page .role-open .role-arrow { transform: rotate(180deg); }
+.create-page .custom-role-trigger:disabled {
+  opacity: .65; background: #f5f7f6; cursor: not-allowed;
+}
+.create-page .custom-role-options {
+  position: relative; margin-top: 6px; width: 100%;
+  z-index: 10; max-height: 220px; overflow-y: auto;
+  padding: 6px; background: #fff;
+  border: 1px solid #dce5e4; border-radius: 9px;
+  box-shadow: 0 12px 30px rgba(22,64,50,.13);
+}
+.create-page .custom-role-option {
+  width: 100%; min-height: 42px; display: flex;
+  align-items: center; justify-content: space-between;
+  padding: 10px 13px; background: transparent; border: none;
+  border-radius: 6px; font: inherit; font-size: 14px;
+  font-weight: 500; color: #263c4d; text-align: left;
+  cursor: pointer; transition: background .2s ease;
+}
+.create-page .custom-role-option:hover,
+.create-page .custom-role-option:focus-visible {
+  background: #edf8f3; color: #147c61; outline: none;
+}
+.create-page .custom-role-option.option-selected {
+  background: #e5f5ee; color: #168669; font-weight: 700;
+}
+.create-page .custom-role-option svg { color: #168669; }
+@media (max-width: 520px) {
+  .create-page .custom-role-trigger { min-height: 48px; font-size: 13px; }
+  .create-page .custom-role-option { min-height: 40px; font-size: 13px; }
 }

@@ -1,0 +1,800 @@
+/* =========================================
+   ROLE CREATE PAGE
+========================================= */
+
+.rc-page {
+  --rc-primary: #118568;
+  --rc-primary-dark: #0d6d55;
+  --rc-text: #203d37;
+  --rc-muted: #788981;
+  --rc-border: #e1e7e4;
+  --rc-white: #ffffff;
+  --rc-background: #f3f6f5;
+
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  color: var(--rc-text);
+  font-family: inherit;
+}
+
+.rc-page *,
+.rc-page *::before,
+.rc-page *::after {
+  box-sizing: border-box;
+}
+
+.rc-page h1,
+.rc-page h2,
+.rc-page h3,
+.rc-page p {
+  margin: 0;
+}
+
+.rc-page button,
+.rc-page input,
+.rc-page textarea {
+  font-family: inherit;
+}
+
+/* =========================================
+   TOP BREADCRUMB
+========================================= */
+
+.rc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.rc-topbar > strong {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--rc-muted);
+}
+
+.rc-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--rc-muted);
+}
+
+.rc-breadcrumb strong {
+  font-weight: 600;
+  color: var(--rc-primary);
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.rc-page-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.rc-back-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: var(--rc-white);
+  border: 1px solid var(--rc-border);
+  border-radius: 8px;
+  color: var(--rc-text);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.rc-back-icon:hover {
+  background: #e7f3ed;
+  color: var(--rc-primary);
+  border-color: #b8dacf;
+}
+
+.rc-page-heading h1 {
+  font-size: 27px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.rc-page-heading p {
+  font-size: 13px;
+  color: var(--rc-muted);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   MAIN CONTENT GRID
+========================================= */
+
+.rc-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.rc-form-card {
+  min-width: 0;
+  padding: 24px;
+  background: var(--rc-white);
+  border: 1px solid var(--rc-border);
+  border-radius: 10px;
+}
+
+.rc-card-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rc-border);
+  margin-bottom: 24px;
+}
+
+.rc-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rc-section-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #e6f3ed;
+  color: var(--rc-primary);
+}
+
+.rc-section-heading h2 {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.rc-section-heading p {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--rc-muted);
+  line-height: 1.5;
+}
+
+.rc-required-text {
+  font-size: 11px;
+  color: #cb5555;
+}
+
+/* =========================================
+   FORM FIELD GRID
+========================================= */
+
+.rc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 18px;
+}
+
+.rc-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+}
+
+.rc-full-width {
+  grid-column: 1 / -1;
+}
+
+.rc-field > label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #52675d;
+}
+
+.rc-field > label span {
+  color: #d95353;
+}
+
+/* =========================================
+   INPUT AND TEXTAREA
+========================================= */
+
+.rc-field input,
+.rc-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #dce4df;
+  border-radius: 7px;
+  outline: none;
+  background: #ffffff;
+  color: var(--rc-text);
+  font-size: 13px;
+  line-height: 1.6;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.rc-field input {
+  height: 44px;
+}
+
+.rc-field textarea {
+  min-height: 135px;
+  resize: vertical;
+}
+
+.rc-field input::placeholder,
+.rc-field textarea::placeholder {
+  color: #a0ada6;
+  font-size: 12px;
+}
+
+.rc-field input:hover,
+.rc-field textarea:hover {
+  border-color: #b6c9be;
+}
+
+.rc-field input:focus,
+.rc-field textarea:focus {
+  border-color: var(--rc-primary);
+  box-shadow: 0 0 0 3px rgba(17, 133, 104, 0.09);
+}
+
+.rc-field input:disabled,
+.rc-field textarea:disabled {
+  background: #f3f5f4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   READONLY CURRENT STATUS
+========================================= */
+
+.rc-readonly-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--rc-border);
+  border-radius: 7px;
+  background: #f6f8f7;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.rc-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.rc-status-dot.active {
+  background: #118568;
+  box-shadow: 0 0 0 4px #dcefe5;
+}
+
+.rc-status-dot.inactive {
+  background: #d45d5d;
+  box-shadow: 0 0 0 4px #f8e4e4;
+}
+
+/* =========================================
+   DESCRIPTION FOOTER
+========================================= */
+
+.rc-field-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--rc-muted);
+  line-height: 1.6;
+}
+
+.rc-field-footer span:last-child {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   INFORMATION STRIP
+========================================= */
+
+.rc-info-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  margin-top: 25px;
+  background: #f0f7f3;
+  border: 1px solid #dcebe2;
+  border-radius: 7px;
+  color: #527765;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.rc-info-strip svg {
+  flex-shrink: 0;
+  color: var(--rc-primary);
+  margin-top: 2px;
+}
+
+/* =========================================
+   RIGHT SIDE PANEL
+========================================= */
+
+.rc-side-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 18px;
+}
+
+.rc-status-card,
+.rc-suggestion-card,
+.rc-preview-card {
+  min-width: 0;
+  background: var(--rc-white);
+  border: 1px solid var(--rc-border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.rc-status-card h2,
+.rc-preview-card h2 {
+  font-size: 15px;
+  font-weight: 650;
+  margin-bottom: 18px;
+}
+
+/* =========================================
+   ROLE STATUS RADIO OPTIONS
+========================================= */
+
+.rc-status-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid var(--rc-border);
+  border-radius: 7px;
+  color: #52675d;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.rc-status-option + .rc-status-option {
+  margin-top: 10px;
+}
+
+.rc-status-option:hover {
+  border-color: #a9cbbc;
+  background: #f7faf8;
+}
+
+.rc-status-option.selected {
+  border-color: var(--rc-primary);
+  background: #eef7f2;
+  color: var(--rc-primary);
+}
+
+.rc-status-option input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.rc-radio-custom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid #b8c8bf;
+  background: #ffffff;
+}
+
+.rc-status-option input:checked + .rc-radio-custom {
+  border-color: var(--rc-primary);
+}
+
+.rc-status-option input:checked + .rc-radio-custom::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rc-primary);
+}
+
+.rc-status-option input:focus-visible + .rc-radio-custom {
+  outline: 3px solid #11856835;
+  outline-offset: 3px;
+}
+
+.rc-status-option input:disabled + .rc-radio-custom {
+  opacity: 0.5;
+}
+
+/* =========================================
+   ROLE GUIDELINES CARD
+========================================= */
+
+.rc-suggestion-card {
+  background: #edf6f0;
+  border-color: #dcebe1;
+}
+
+.rc-suggestion-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--rc-primary);
+}
+
+.rc-suggestion-heading h3 {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.rc-suggestion-card > p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #60796b;
+  margin-top: 12px;
+}
+
+.rc-suggestion-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border-top: 1px solid #d7e6dd;
+  margin-top: 14px;
+  padding-top: 14px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #52705e;
+}
+
+.rc-suggestion-note svg {
+  flex-shrink: 0;
+  color: var(--rc-primary);
+  margin-top: 2px;
+}
+
+/* =========================================
+   LIVE ROLE PREVIEW
+========================================= */
+
+.rc-preview-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: #f6f8f7;
+  border: 1px solid #e7ece8;
+  border-radius: 8px;
+}
+
+.rc-preview-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #e0efe6;
+  color: var(--rc-primary);
+}
+
+.rc-preview-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.rc-preview-details strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.rc-preview-details p {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--rc-muted);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.rc-preview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.rc-preview-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rc-preview-badge.active {
+  background: #dff1e6;
+  color: #17835b;
+}
+
+.rc-preview-badge.inactive {
+  background: #fbe5e5;
+  color: #c45050;
+}
+
+/* =========================================
+   BOTTOM ACTION BAR
+========================================= */
+
+.rc-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 20px;
+  margin-top: 20px;
+  border: 1px solid var(--rc-border);
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.rc-bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rc-cancel-btn,
+.rc-reset-btn,
+.rc-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 18px;
+  border-radius: 7px;
+  border: 1px solid var(--rc-border);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Cancel Button */
+
+.rc-cancel-btn {
+  background: #ffffff;
+  color: #63776c;
+}
+
+.rc-cancel-btn:hover {
+  background: #f3f6f4;
+}
+
+/* Reset Button */
+
+.rc-reset-btn {
+  background: #ffffff;
+  color: var(--rc-primary);
+}
+
+.rc-reset-btn:hover {
+  background: #edf6f1;
+  border-color: #b9d9ca;
+}
+
+/* Create Role Button */
+
+.rc-submit-btn {
+  min-width: 135px;
+  background: var(--rc-primary);
+  border-color: var(--rc-primary);
+  color: #ffffff;
+}
+
+.rc-submit-btn:hover {
+  background: var(--rc-primary-dark);
+  border-color: var(--rc-primary-dark);
+}
+
+.rc-page button:focus-visible {
+  outline: 3px solid #11856835;
+  outline-offset: 3px;
+}
+
+.rc-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLET
+========================================= */
+
+@media screen and (max-width: 1200px) {
+
+  .rc-content-grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(230px, 1fr);
+    gap: 15px;
+  }
+
+  .rc-form-card {
+    padding: 20px;
+  }
+
+  .rc-status-card,
+  .rc-suggestion-card,
+  .rc-preview-card {
+    padding: 16px;
+  }
+
+}
+
+/* =========================================
+   RESPONSIVE DESIGN - SMALL LAPTOP
+========================================= */
+
+@media screen and (max-width: 1000px) {
+
+  .rc-content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rc-side-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 15px;
+  }
+
+  .rc-preview-card {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media screen and (max-width: 720px) {
+
+  .rc-page {
+    padding: 0;
+  }
+
+  .rc-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .rc-page-heading {
+    margin-bottom: 18px;
+  }
+
+  .rc-page-heading h1 {
+    font-size: 23px;
+  }
+
+  .rc-page-heading p {
+    font-size: 12px;
+  }
+
+  .rc-form-card {
+    padding: 16px;
+  }
+
+  .rc-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .rc-side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .rc-side-panel > section {
+    width: 100%;
+  }
+
+  .rc-card-title {
+    gap: 12px;
+  }
+
+  .rc-section-heading h2 {
+    font-size: 14px;
+  }
+
+  .rc-bottom-bar {
+    padding: 13px;
+    flex-wrap: wrap;
+  }
+
+  .rc-bottom-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .rc-cancel-btn,
+  .rc-reset-btn,
+  .rc-submit-btn {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+}
+
+@media screen and (max-width: 420px) {
+
+  .rc-bottom-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rc-bottom-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rc-submit-btn {
+    min-width: 0;
+  }
+
+}

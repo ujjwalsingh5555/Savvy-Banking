@@ -1,0 +1,695 @@
+
+/* ==========================================
+   ADMIN LAYOUT CSS - UPDATED
+   ========================================== */
+
+/* Global */
+* {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+   ========================================== */
+
+.dc-layout {
+  --dc-sidebar-width: 246px;
+  min-height: 100vh;
+  background: #f5f7f7;
+  color: #253b38;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* ==========================================
+   SIDEBAR - UPDATED
+   ========================================== */
+
+.dc-sidebar {
+  position: fixed;
+  z-index: 50;
+  inset: 0 auto 0 0;
+  width: var(--dc-sidebar-width);
+  height: 100vh;
+
+  background: #14231e;
+  color: #b1bfb8;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow: 2px 0 10px #09171118;
+
+  /* FIX: Sidebar default closed */
+  transform: translateX(-100%);
+
+  /* Smooth open/close animation */
+  transition: transform 0.25s ease;
+}
+
+/* FIX: Open sidebar when React adds dc-open */
+.dc-sidebar.dc-open {
+  transform: translateX(0);
+}
+
+/* ==========================================
+   SIDEBAR BRAND
+   ========================================== */
+
+.dc-brand {
+  min-height: 64px;
+  padding: 0 16px;
+  border-bottom: 1px solid #273830;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #f9fcfa;
+}
+
+.dc-brand-symbol {
+  width: 29px;
+  height: 29px;
+
+  display: grid;
+  place-items: center;
+
+  border: 2px solid #83d4b9;
+  transform: rotate(-5deg);
+  border-radius: 7px;
+
+  color: #87dfc2;
+}
+
+.dc-brand-name {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  flex: 1;
+  white-space: nowrap;
+}
+
+.dc-icon-button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  display: inline-grid;
+  place-items: center;
+
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+}
+
+.dc-icon-button:hover {
+  background: #ffffff17;
+}
+
+/* ==========================================
+   SIDEBAR SCROLL & SECTION
+   ========================================== */
+
+.dc-menu-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+
+  padding: 13px 10px 14px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #51645a transparent;
+}
+
+.dc-section-heading {
+  color: #75887d;
+  letter-spacing: 0.75px;
+  font-size: 10px;
+  font-weight: 800;
+  margin: 20px 10px 10px;
+}
+
+/* ==========================================
+   FAVORITES
+   ========================================== */
+
+.dc-favorite-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dc-fav-counter {
+  background: #304139;
+  color: #a9c0b4;
+
+  border-radius: 20px;
+  font-size: 10px;
+  padding: 2px 6px;
+}
+
+.dc-fav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dc-fav {
+  min-height: 76px;
+  position: relative;
+
+  border: 1px solid #273a31;
+  border-radius: 7px;
+  background: #1c3027;
+
+  color: #c7d3cc;
+  text-decoration: none;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  justify-content: center;
+  align-items: center;
+
+  font-size: 10px;
+}
+
+.dc-fav:hover,
+.dc-fav.active {
+  background: #204438;
+  border-color: #295f4c;
+  color: white;
+}
+
+/* ==========================================
+   FAVORITE ICONS
+   ========================================== */
+
+.dc-fav-icon {
+  height: 30px;
+  width: 30px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 6px;
+  background: #116b56;
+  color: #b9fff0;
+}
+
+.dc-fav:nth-child(2) .dc-fav-icon {
+  background: #194f7c;
+  color: #b1ddff;
+}
+
+.dc-fav:nth-child(3) .dc-fav-icon {
+  background: #a96a12;
+  color: #fff0c4;
+}
+
+.dc-fav:nth-child(4) .dc-fav-icon {
+  background: #8f3437;
+  color: #ffd7d9;
+}
+
+.dc-fav:nth-child(5) .dc-fav-icon {
+  background: #a9760d;
+  color: #ffedb3;
+}
+
+.dc-fav:nth-child(6) .dc-fav-icon {
+  background: #0b7150;
+  color: #c8ffdf;
+}
+
+.dc-fav-star {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  color: #ca9b46;
+}
+
+.dc-view-less {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #70b89d;
+
+  font-size: 11px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+/* ==========================================
+   SIDEBAR MENU
+   ========================================== */
+
+.dc-menu-link,
+.dc-menu-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 34px;
+  padding: 7px 10px;
+
+  color: #aebfb6;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+
+  font-size: 12px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.dc-menu-link:hover,
+.dc-menu-toggle:hover {
+  background: #263a30;
+  color: #fff;
+}
+
+.dc-menu-link.active,
+.dc-menu-link[aria-current="page"] {
+  background: #31452e;
+  color: #fff;
+  font-weight: 700;
+}
+
+.dc-fav[aria-current="page"] {
+  background: #204438;
+  border-color: #295f4c;
+  color: #fff;
+}
+
+.dc-menu-label {
+  flex: 1;
+}
+
+.dc-menu-arrow {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+
+.dc-menu-arrow.rotated {
+  transform: rotate(-90deg);
+}
+
+/* ==========================================
+   SUBMENU
+   ========================================== */
+
+.dc-submenu {
+  padding-left: 17px;
+  border-left: 1px solid #345043;
+  margin-left: 17px;
+}
+
+.dc-submenu .dc-menu-link {
+  min-height: 30px;
+  padding: 6px 9px;
+  font-size: 11.5px;
+}
+
+/* ==========================================
+   NEW BADGE
+   ========================================== */
+
+.dc-new {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 800;
+
+  background: #fff2de;
+  color: #a45b28;
+
+  border-radius: 8px;
+  padding: 1px 5px;
+}
+
+/* ==========================================
+   SIDEBAR BOTTOM
+   ========================================== */
+
+.dc-bottom {
+  border-top: 1px solid #2a3a31;
+  padding: 11px 11px 12px;
+}
+
+/* ==========================================
+   STORAGE
+   ========================================== */
+
+.dc-storage {
+  background: #1c3228;
+  border: 1px dashed #425a4c;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.dc-storage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.dc-storage-row strong {
+  color: #d0ecdc;
+  font-size: 11px;
+}
+
+.dc-storage-track {
+  height: 5px;
+  background: #384b40;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 9px 0 6px;
+}
+
+.dc-storage-progress {
+  width: 68%;
+  height: 100%;
+  background: #e4b041;
+  border-radius: 20px;
+}
+
+.dc-storage small {
+  color: #7bd4aa;
+  font-size: 10px;
+}
+
+/* ==========================================
+   PROFILE
+   ========================================== */
+
+.dc-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 4px 0;
+}
+
+.dc-avatar {
+  height: 34px;
+  width: 34px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: #ae8d43;
+  color: #14231e;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.dc-profile-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.dc-profile-copy strong {
+  display: block;
+  color: #eef8f2;
+  font-size: 11px;
+}
+
+.dc-profile-copy small {
+  color: #93a99e;
+  font-size: 10px;
+}
+
+/* ==========================================
+   MAIN CONTENT - UPDATED
+   ========================================== */
+
+.dc-main {
+  min-height: 100vh;
+  min-width: 0;
+
+  /* FIX: Sidebar closed = full width */
+  margin-left: 0;
+
+  transition: margin-left 0.25s ease;
+}
+
+/* FIX: Sidebar open = content moves right */
+.dc-layout:has(.dc-sidebar.dc-open) .dc-main {
+  margin-left: var(--dc-sidebar-width);
+}
+
+/* ==========================================
+   TOP NAVBAR
+   ========================================== */
+
+.dc-topbar {
+  min-height: 58px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 0 22px;
+
+  background: #fff;
+  border-bottom: 1px solid #e6ece9;
+}
+
+/* ==========================================
+   SEARCH BAR
+   ========================================== */
+
+.dc-search {
+  background: #f1f5f4;
+  color: #81908a;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border-radius: 30px;
+  padding: 9px 14px;
+
+  width: min(320px, 40vw);
+  font-size: 12px;
+}
+
+.dc-search input {
+  background: transparent;
+  border: none;
+  outline: none;
+
+  min-width: 0;
+  width: 100%;
+
+  font: inherit;
+  color: #213d31;
+}
+
+/* ==========================================
+   QUICK ACTION BUTTON
+   ========================================== */
+
+.dc-quick {
+  border: 0;
+  border-radius: 24px;
+
+  padding: 9px 15px;
+
+  color: #fff;
+  background: #158668;
+
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dc-top-spacer {
+  flex: 1;
+}
+
+.dc-top-avatar {
+  width: 31px;
+  height: 31px;
+
+  border-radius: 50%;
+  background: #e8f3e4;
+  color: #30704e;
+
+  display: grid;
+  place-items: center;
+}
+
+/* ==========================================
+   PAGE HEADING
+   ========================================== */
+
+.dc-page-heading {
+  min-height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 0 24px;
+
+  background: #fbfcfc;
+  border-bottom: 1px solid #e8eeeb;
+}
+
+.dc-page-heading b {
+  font-size: 11px;
+  color: #43534d;
+}
+
+.dc-page-heading span {
+  font-size: 11px;
+  color: #92a49a;
+}
+
+/* ==========================================
+   OUTLET CONTENT
+   ========================================== */
+
+.dc-outlet {
+  padding: -1px 22px;
+  min-width: 0;
+}
+
+/* ==========================================
+   MOBILE OVERLAY
+   ========================================== */
+
+.dc-screen-overlay {
+  display: none;
+}
+
+/* ==========================================
+   SIDEBAR TOGGLE BUTTON - FIX
+   ========================================== */
+
+/* Visible on desktop and mobile */
+.dc-mobile-menu {
+  display: inline-grid;
+  color: #234738;
+}
+
+/* ==========================================
+   DESKTOP RESPONSIVE
+   ========================================== */
+
+@media (min-width: 851px) {
+
+  /* Closed */
+  .dc-sidebar {
+    transform: translateX(-100%);
+  }
+
+  /* Open */
+  .dc-sidebar.dc-open {
+    transform: translateX(0);
+  }
+
+  /* Closed main content */
+  .dc-main {
+    margin-left: 0;
+  }
+
+  /* Open main content */
+  .dc-layout:has(.dc-sidebar.dc-open) .dc-main {
+    margin-left: var(--dc-sidebar-width);
+  }
+
+  /* Keep toggle accessible */
+  .dc-mobile-menu {
+    display: inline-grid;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET / MOBILE
+   ========================================== */
+
+@media (max-width: 850px) {
+
+  /* Sidebar hidden by default */
+  .dc-sidebar {
+    transform: translateX(-100%);
+  }
+
+  /* Sidebar visible */
+  .dc-sidebar.dc-open {
+    transform: translateX(0);
+  }
+
+  /* Main content always full width */
+  .dc-main,
+  .dc-layout:has(.dc-sidebar.dc-open) .dc-main {
+    margin-left: 0;
+  }
+
+  /* Background overlay */
+  .dc-screen-overlay.dc-open {
+    display: block;
+    position: fixed;
+    z-index: 45;
+    inset: 0;
+    background: #09140ca8;
+    border: 0;
+  }
+
+  /* Mobile menu button */
+  .dc-mobile-menu {
+    display: inline-grid;
+    color: #234738;
+  }
+
+  .dc-search {
+    width: min(270px, 50vw);
+  }
+
+  .dc-topbar {
+    padding: 0 12px;
+  }
+
+  .dc-outlet {
+    padding: 14px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - SMALL MOBILE
+   ========================================== */
+
+@media (max-width: 520px) {
+
+  .dc-topbar {
+    gap: 8px;
+  }
+
+  .dc-search {
+    flex: 1;
+    width: auto;
+  }
+
+  .dc-quick {
+    display: none;
+  }
+
+  .dc-page-heading {
+    padding: 0 14px;
+  }
+}
+
+/* ==========================================
+   END ADMIN LAYOUT CSS
+   ========================================== */

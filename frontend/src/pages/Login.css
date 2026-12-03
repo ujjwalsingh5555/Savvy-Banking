@@ -1,502 +1,1020 @@
+
+/* ==========================================
+   1. GOOGLE FONT IMPORT
+========================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+
+/* ==========================================
+   2. MAIN AUTH PAGE
+========================================== */
+
 .auth-page {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: white;
-  color: #193045;
+  background: #ffffff;
+  color: #20374b;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* Apply common font */
+
+.auth-page input,
+.auth-page button,
+.auth-page select,
+.auth-page textarea {
+  font-family: inherit;
+}
+
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+  box-sizing: border-box;
+}
+
+
+/* ==========================================
+   3. LEFT SIDE LOGIN SECTION
+========================================== */
+
 .auth-left {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+
   padding: 65px 45px 28px;
   min-width: 0;
 }
+
 .auth-content {
   width: 100%;
   max-width: 445px;
   margin: auto;
 }
+
+
+/* ==========================================
+   4. BRAND / LOGO
+========================================== */
+
 .auth-brand {
   display: inline-flex;
   align-items: center;
   gap: 13px;
+
   text-decoration: none;
   color: #111b17;
   margin-bottom: 48px;
 }
+
 .auth-brand > span {
   display: grid;
   place-items: center;
+
   width: 49px;
   height: 49px;
+
   color: #137b61;
   background: #e9f5ed;
+
   border: 3px solid #183d30;
   border-radius: 12px;
+
   transform: rotate(-5deg);
 }
+
 .auth-brand > span > svg {
   transform: rotate(5deg);
 }
+
 .auth-brand strong {
+  font-family: "Inter", Arial, sans-serif;
   font-size: 26px;
   letter-spacing: -1px;
-  font-weight: 750;
+  font-weight: 700;
 }
+
 .auth-brand em {
   font-style: normal;
   color: #7bcda9;
-  font-weight: 550;
+  font-weight: 500;
 }
+
+
+/* ==========================================
+   5. LOGIN HEADING
+========================================== */
+
 .auth-heading h1 {
-  font-size: 25px;
-  letter-spacing: -0.7px;
+  font-family: "Inter", Arial, sans-serif;
+
+  font-size: 26px;
+  letter-spacing: -0.6px;
+  line-height: 1.3;
+
   margin: 0 0 10px;
-  font-weight: 650;
+
+  font-weight: 600;
+  color: #20374b;
 }
+
 .auth-heading p {
   font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+
   color: #778b92;
   margin: 0 0 28px;
-  line-height: 1.6;
 }
+
+
+/* ==========================================
+   6. SOCIAL LOGIN
+========================================== */
+
 .auth-social {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
+
 .auth-social button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   padding: 12px;
-  background: white;
+
+  background: #ffffff;
   border: 1px solid #d6dedb;
   border-radius: 5px;
+
   color: #172924;
   font-size: 13px;
+  font-weight: 500;
+
   gap: 8px;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
 }
+
+.auth-social button:hover {
+  background: #f5faf7;
+  border-color: #91baa8;
+}
+
 .google-mark {
   font-size: 16px;
   font-weight: 700;
   color: #4285f4;
 }
+
+
+/* ==========================================
+   7. AUTH DIVIDER
+========================================== */
+
 .auth-divider {
   display: flex;
   align-items: center;
   gap: 13px;
+
   color: #81908f;
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 400;
+
   margin: 28px 0;
 }
+
 .auth-divider span {
   height: 1px;
   background: #dce3df;
   flex: 1;
 }
+
+
+/* ==========================================
+   8. FORM FIELD
+========================================== */
+
 .auth-field {
+  width: 100%;
   margin-bottom: 22px;
 }
+
 .auth-field label {
   display: block;
-  font-size: 11px;
-  color: #63767a;
+
+  font-size: 12px;
   font-weight: 500;
+
+  color: #63767a;
+
   margin-bottom: 10px;
+  letter-spacing: 0.2px;
 }
+
+
+/* ==========================================
+   9. INPUT DESIGN
+========================================== */
+
 .auth-input {
   display: flex;
   align-items: center;
+
+  width: 100%;
   gap: 11px;
+
   border: 1px solid #dce3e0;
   border-radius: 5px;
+
   padding: 0 13px;
-  min-height: 46px;
-  background: #fff;
+  min-height: 47px;
+
+  background: #ffffff;
   color: #708789;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
+
 .auth-input:focus-within {
   border-color: #169779;
   box-shadow: 0 0 0 3px #15947512;
 }
+
 .auth-input input {
+  flex: 1;
+
   border: 0;
   outline: 0;
+
   min-width: 0;
   width: 100%;
+
   padding: 13px 0;
-  font-size: 14px;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+
   color: #233e3b;
-  background: none;
+  background: transparent;
 }
+
 .auth-input input::placeholder {
-  color: #a6b1c0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #9caab1;
 }
+
+.auth-input input:disabled {
+  cursor: not-allowed;
+}
+
 .auth-input button {
-  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
   border: 0;
+
   padding: 4px;
+
   color: #667f80;
+  cursor: pointer;
 }
+
+
+/* ==========================================
+   10. LABEL ROW / FORGOT PASSWORD
+========================================== */
+
 .auth-label-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 10px;
   margin-bottom: 10px;
 }
+
 .auth-label-row label {
   margin: 0;
 }
+
 .auth-label-row > button {
   padding: 0;
   border: 0;
-  background: none;
-  font-size: 11px;
+  background: transparent;
+
+  font-size: 12px;
+  font-weight: 500;
+
   color: #08745e;
+  cursor: pointer;
 }
+
+.auth-label-row > button:hover {
+  text-decoration: underline;
+}
+
+
+/* ==========================================
+   11. REMEMBER ME
+========================================== */
+
 .auth-remember {
   display: flex;
   align-items: center;
   gap: 8px;
+
   color: #617485;
   font-size: 12px;
+  font-weight: 400;
+
   margin: 0 0 20px;
 }
+
 .auth-remember input {
   accent-color: #12866a;
+
   width: 15px;
   height: 15px;
+
   margin: 0;
+  cursor: pointer;
 }
+
+
+/* ==========================================
+   12. LOGIN SUBMIT BUTTON
+========================================== */
+
 .auth-submit {
   display: flex;
+  align-items: center;
+  justify-content: center;
+
   width: 100%;
+  min-height: 47px;
+
   padding: 13px;
+
   border: 1px solid #0c7b60;
   border-radius: 5px;
-  background: linear-gradient(#249e80, #0d6754);
+
+  background: linear-gradient(
+    180deg,
+    #249e80,
+    #0d6754
+  );
+
   box-shadow: 0 8px 17px #118a6d19;
-  color: #fff;
+
+  color: #ffffff;
+
   font-size: 13px;
-  font-weight: 550;
+  font-weight: 600;
+
   gap: 9px;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
+
+.auth-submit:hover:not(:disabled) {
+  background: linear-gradient(
+    180deg,
+    #1e9477,
+    #095744
+  );
+
+  box-shadow: 0 10px 20px #118a6d25;
+  transform: translateY(-1px);
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   13. LOGIN / SIGNUP SWITCH
+========================================== */
+
 .auth-switch {
   display: flex;
   justify-content: center;
   align-items: center;
+
   gap: 4px;
   flex-wrap: wrap;
-  font-size: 12px;
+
+  font-size: 13px;
+  font-weight: 400;
+
   color: #7b8f93;
   margin-top: 27px;
 }
-.auth-switch button {
-  background: none;
+
+.auth-switch button,
+.auth-switch a {
+  display: inline-flex;
+  align-items: center;
+
+  background: transparent;
   border: 0;
+
   padding: 0;
+
   color: #06735c;
-  font-size: 12px;
+
+  font-size: 13px;
+  font-weight: 500;
+
   gap: 5px;
+
+  text-decoration: none;
+  cursor: pointer;
 }
+
+.auth-switch button:hover,
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+
+/* ==========================================
+   14. DEMO SECTION
+========================================== */
+
 .auth-demo {
   text-align: center;
+
   display: flex;
   align-items: center;
   flex-direction: column;
+
   margin-top: 25px;
   padding-top: 17px;
+
   border-top: 1px solid #edf1ee;
+
   gap: 8px;
-  font-size: 10px;
+
+  font-size: 11px;
+  font-weight: 400;
+
   color: #9aa8a1;
 }
+
 .auth-demo a {
   display: flex;
   gap: 5px;
   align-items: center;
+
   color: #2a866e;
+
   text-decoration: none;
-  font-size: 11px;
+
+  font-size: 12px;
+  font-weight: 500;
 }
+
 .auth-demo small {
-  font-size: 9px;
+  font-size: 11px;
+  font-weight: 400;
   line-height: 1.6;
 }
+
+
+/* ==========================================
+   15. FEEDBACK / SUCCESS MESSAGE
+========================================== */
+
 .auth-feedback {
   background: #eff8f3;
   color: #356c54;
-  font-size: 11px;
+
+  font-size: 12px;
+  font-weight: 400;
   line-height: 1.7;
+
   padding: 11px;
+
   border: 1px solid #d2e7d9;
   border-radius: 5px;
 }
+
+
+/* ==========================================
+   16. COPYRIGHT
+========================================== */
+
 .auth-copyright {
+  display: block;
+
   border: 0;
   padding: 26px 0 0;
-  background: none;
+
+  background: transparent;
+
   text-align: center;
-  font-size: 9px;
+
+  font-size: 11px;
+  font-weight: 400;
+
   color: #a3afa9;
-  display: block;
 }
+
+
+/* ==========================================
+   17. RIGHT SIDE PANEL
+========================================== */
+
 .auth-right {
   position: relative;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   min-height: 100vh;
+
   padding: 70px 55px;
+
   background-color: #0c4b3e;
+
   background-image:
-    radial-gradient(circle, #91cfac65 0.65px, transparent 0.9px),
-    linear-gradient(130deg, #126b57, #0b3b32);
+    radial-gradient(
+      circle,
+      #91cfac65 0.65px,
+      transparent 0.9px
+    ),
+    linear-gradient(
+      130deg,
+      #126b57,
+      #0b3b32
+    );
+
   background-size:
     27px 27px,
     auto;
-  color: #fff;
+
+  color: #ffffff;
   overflow: hidden;
 }
+
 .auth-right::before {
   content: "";
+
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 10% 0%, #53c69b16, transparent 70%);
+
+  background: radial-gradient(
+    ellipse at 10% 0%,
+    #53c69b16,
+    transparent 70%
+  );
+
   pointer-events: none;
 }
+
+
+/* ==========================================
+   18. RIGHT SIDE CONTENT
+========================================== */
+
 .auth-pitch {
   max-width: 500px;
   width: 100%;
   position: relative;
 }
+
 .auth-pitch-label {
-  font-size: 9px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: 1.5px;
+
   color: #7ac5a8;
+
   display: block;
   margin-bottom: 19px;
 }
+
 .auth-pitch h2 {
-  font-size: 27px;
-  line-height: 1.25;
+  font-family: "Inter", Arial, sans-serif;
+
+  font-size: 28px;
+  line-height: 1.3;
+
   letter-spacing: -0.7px;
+
   margin: 0 0 13px;
-  font-weight: 650;
+  font-weight: 600;
 }
+
 .auth-pitch > p {
   font-size: 13px;
+  font-weight: 400;
+
   line-height: 1.8;
+
   color: #d6e9df;
   margin: 0;
 }
+
+
+/* ==========================================
+   19. RIGHT SIDE BENEFITS LIST
+========================================== */
+
 .auth-pitch ul {
   list-style: none;
+
   margin: 25px 0 30px;
   padding: 0;
 }
+
 .auth-pitch li {
   display: flex;
   align-items: center;
+
   gap: 9px;
-  font-size: 12px;
+
+  font-size: 13px;
+  font-weight: 400;
+
   margin-bottom: 13px;
+
   color: #eaf4ec;
 }
+
 .auth-pitch li svg {
   flex-shrink: 0;
 }
+
+
+/* ==========================================
+   20. TESTIMONIAL / QUOTE
+========================================== */
+
 .auth-quote {
   border: 1px solid #7db59b6b;
   background: #ffffff10;
+
   border-radius: 5px;
   padding: 18px;
 }
+
 .auth-quote > p {
   font-size: 13px;
+  font-weight: 400;
+
   line-height: 1.8;
+
   margin: 0 0 15px;
+
   color: #f3f8f4;
 }
+
 .auth-quote > div {
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
 .auth-quote-avatar {
   width: 34px;
   height: 34px;
+
   display: grid;
   place-items: center;
+
   border: 2px solid #dfbe6d;
   border-radius: 50%;
+
   background: #edcf91;
   color: #565030;
+
   font-size: 11px;
   font-weight: 600;
 }
+
 .auth-quote strong {
   font-size: 12px;
   font-weight: 600;
   display: block;
 }
+
 .auth-quote small {
   display: block;
-  font-size: 10px;
+
+  font-size: 11px;
+  font-weight: 400;
+
   margin-top: 5px;
   color: #c9e1d4;
 }
+
+
+/* ==========================================
+   21. TRUST SECTION
+========================================== */
+
 .auth-trust {
   display: flex;
   align-items: center;
+
   gap: 11px;
   margin-top: 24px;
 }
+
 .auth-trust > div {
   display: flex;
   padding-left: 5px;
 }
+
 .auth-trust > div > span {
   display: grid;
   place-items: center;
+
   width: 32px;
   height: 32px;
+
   border-radius: 50%;
   border: 2px solid #397e67;
+
   background: #9dc9b3;
   color: #265644;
+
   margin-left: -5px;
-  font-size: 9px;
+
+  font-size: 10px;
+  font-weight: 500;
 }
+
 .auth-trust > div > span:nth-child(2) {
   background: #dcab85;
   color: #714929;
 }
+
 .auth-trust > div > span:nth-child(3) {
   background: #afc3d5;
   color: #35536e;
 }
+
 .auth-trust p {
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 400;
+
+  line-height: 1.6;
+
   color: #d0e6d9;
   margin: 0;
 }
+
+
+/* ==========================================
+   22. RIGHT SIDE FOOTER
+========================================== */
+
 .auth-right-bottom {
   position: absolute;
   bottom: 29px;
-  font-size: 10px;
+
+  font-size: 11px;
+  font-weight: 400;
+
   color: #95bba8;
   letter-spacing: 0.5px;
 }
+
+
+/* ==========================================
+   23. LARGE DESKTOP
+   1600px AND ABOVE
+========================================== */
+
 @media (min-width: 1600px) {
+
   .auth-content {
     max-width: 500px;
   }
+
   .auth-pitch {
     max-width: 550px;
   }
+
   .auth-left {
     padding-top: 80px;
   }
+
   .auth-brand {
     margin-bottom: 55px;
   }
+
   .auth-brand strong {
     font-size: 29px;
   }
+
   .auth-heading h1 {
-    font-size: 28px;
+    font-size: 29px;
   }
+
   .auth-heading p,
   .auth-pitch > p {
     font-size: 15px;
   }
+
   .auth-pitch h2 {
-    font-size: 31px;
+    font-size: 32px;
   }
+
   .auth-pitch li {
     font-size: 14px;
   }
+
   .auth-quote > p {
     font-size: 15px;
   }
+
   .auth-input {
     min-height: 51px;
   }
+
   .auth-field label {
     font-size: 13px;
   }
+
   .auth-submit {
     padding: 15px;
   }
+
   .auth-social button {
     padding: 14px;
   }
+
   .auth-trust p {
     font-size: 13px;
   }
 }
+
+
+/* ==========================================
+   24. TABLET RESPONSIVE
+   1000px AND BELOW
+========================================== */
+
 @media (max-width: 1000px) {
+
   .auth-left {
     padding: 45px 30px 25px;
   }
+
   .auth-right {
     padding: 50px 30px;
   }
+
   .auth-pitch h2 {
     font-size: 25px;
   }
+
   .auth-pitch li {
-    font-size: 11px;
+    font-size: 12px;
   }
+
   .auth-brand strong {
     font-size: 23px;
   }
+
   .auth-trust {
     gap: 8px;
   }
+
   .auth-trust p {
-    font-size: 10px;
+    font-size: 11px;
   }
 }
+
+
+/* ==========================================
+   25. MOBILE RESPONSIVE
+   740px AND BELOW
+========================================== */
+
 @media (max-width: 740px) {
+
   .auth-page {
     grid-template-columns: 1fr;
   }
+
   .auth-left {
     min-height: 100vh;
     padding: 35px 25px 20px;
   }
+
   .auth-content {
     max-width: 440px;
   }
+
   .auth-brand {
     margin-bottom: 38px;
   }
+
   .auth-right {
     min-height: auto;
     padding: 55px 25px 75px;
   }
+
   .auth-pitch {
     max-width: 440px;
   }
+
   .auth-pitch h2 {
     font-size: 27px;
   }
+
   .auth-pitch li {
     font-size: 12px;
   }
+
   .auth-right-bottom {
     bottom: 25px;
   }
+
   .auth-heading h1 {
     font-size: 25px;
   }
+
   .auth-demo {
     margin-top: 22px;
   }
+
   .auth-copyright {
     padding-top: 25px;
+  }
+
+  .auth-social {
+    gap: 10px;
+  }
+
+  .auth-social button {
+    font-size: 12px;
+  }
+}
+
+
+/* ==========================================
+   26. SMALL MOBILE RESPONSIVE
+   400px AND BELOW
+========================================== */
+
+@media (max-width: 400px) {
+
+  .auth-left {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .auth-brand strong {
+    font-size: 21px;
+  }
+
+  .auth-heading h1 {
+    font-size: 23px;
+  }
+
+  .auth-social button {
+    padding: 11px 8px;
+    font-size: 11px;
+  }
+
+  .auth-pitch h2 {
+    font-size: 24px;
+  }
+
+  .auth-right {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 }
