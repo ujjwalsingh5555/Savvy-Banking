@@ -5,6 +5,8 @@ import cors from "cors";
 import helmet from "helmet";
 import authRoutes from "./routes/authRoutes.js";
 import router from "./routes/roleRoutes.js";
+import perroute from "./routes/Permission.js";
+import CreateBranch from "./routes/Branch.js";
 const app = express();
 const PORT = Number(process.env.PORT ?? 5000);
 // Add security headers to responses.
@@ -14,7 +16,9 @@ app.use(cors({origin: "http://localhost:5173",}));
 // Parse incoming JSON request bodies.
 app.use(express.json());
 app.use("/api/auth", authRoutes);
-app.use("/api", router)
+app.use("/api",perroute);
+app.use("/api", router);
+app.use("/api", CreateBranch);
 app.get("/", (_req, res) => {
   res.status(200).json({
     success: true,

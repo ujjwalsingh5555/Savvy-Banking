@@ -1,6 +1,8 @@
 import type { Request, Response } from "express";
+import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import User from "../models/userModel.js";
+import Role from "../models/RoleModel.js";
 
 export async function register(req: Request, res: Response) {
   try {
@@ -9,8 +11,9 @@ export async function register(req: Request, res: Response) {
     const name = body.name;
     const email = body.email;
     const password = body.password;
+    const roleId = body.roleId;
 
-    // Validate name.
+    // 1. Validate name
     if (typeof name !== "string" || !name.trim()) {
       res.status(400).json({
         success: false,
@@ -19,9 +22,7 @@ export async function register(req: Request, res: Response) {
       return;
     }
 
-    // Keep the remaining email, password and saving code here.
-
-    // Validate email.
+    // 2. Validate email
     if (typeof email !== "string" || !email.trim()) {
       res.status(400).json({
         success: false,
@@ -30,18 +31,15 @@ export async function register(req: Request, res: Response) {
       return;
     }
 
-    if(!email.includes('@'))
-    {
-        res.status(400).json(
-            {
-                status: false,
-                 message: "Email must contain @", 
-            }
-        );
-        return;
+    if (!email.includes("@")) {
+      res.status(400).json({
+        success: false,
+        message: "Email must contain @",
+      });
+      return;
     }
 
-    // Validate password.
+    // 3. Validate password
     if (typeof password !== "string" || !password.trim()) {
       res.status(400).json({
         success: false,
@@ -50,7 +48,6 @@ export async function register(req: Request, res: Response) {
       return;
     }
 
-    // Check password length.
     if (password.length < 8) {
       res.status(400).json({
         success: false,
@@ -59,11 +56,33 @@ export async function register(req: Request, res: Response) {
       return;
     }
 
-    // Remove extra spaces and convert email to lowercase.
+    // 4. Validate roleId
+    if (typeof roleId !== "string" || !roleId.trim()) {
+      res.status(400).json({
+        success: false,
+        message: "Role field is required",
+      });
+      return;
+    }
+    // 6. Check role exists and is active
+    const existingRole = await Role.findOne({
+      _id: roleId,
+      isActive: true,
+    });
+
+    if (!existingRole) {
+      res.status(404).json({
+        success: false,
+        message: "Role not found or inactive",
+      });
+      return;
+    }
+
+    // 7. Normalize data
     const userName = name.trim();
     const userEmail = email.trim().toLowerCase();
 
-    // Check whether the email is already registered.
+    // 8. Check existing email
     const existingUser = await User.findOne({
       email: userEmail,
     });
@@ -76,17 +95,18 @@ export async function register(req: Request, res: Response) {
       return;
     }
 
-    // Hash the password.
+    // 9. Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Save the user in MongoDB.
+    // 10. Create user with Role ID
     const user = await User.create({
       name: userName,
       email: userEmail,
       password: hashedPassword,
+      roleId: existingRole._id,
     });
 
-    // Send user details without the password.
+    // 11. Success response
     res.status(201).json({
       success: true,
       message: "User registered successfully",
@@ -94,30 +114,28 @@ export async function register(req: Request, res: Response) {
         id: user._id,
         name: user.name,
         email: user.email,
+        roleId: user.roleId,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt,
       },
     });
   } 
   catch (error) 
   {
-    // Handle duplicate email errors.
-    if (
-      error instanceof Error &&
-      "code" in error &&
-      error.code === 11000
-    ) {
-      res.status(409).json({
+    // Mongoose validation error
+    if (error instanceof mongoose.Error.ValidationError) 
+      {
+      res.status(400).json({
         success: false,
-        message: "Email already registered",
+        message: error.message,
       });
       return;
     }
-
-    console.error(error);
+    console.error("Register Error:", error);
 
     res.status(500).json({
-      status: false,
+      success: false,
       message: "Unable to register user",
     });
   }
 }
-    
