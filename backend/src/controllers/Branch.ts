@@ -225,3 +225,46 @@ export async function createBranch(req: Request, res: Response) {
     }
 
 }
+export async function getBranch(req: Request, res: Response) {
+
+    try {
+
+        // STEP 1: Fetch all branches from database
+
+        const branches = await Branch.find();
+
+
+        // STEP 2: Check if branches are available
+
+        if (branches.length === 0) {
+
+            res.status(200).json({
+                success: true,
+                message: "No branches found",
+                data: []
+            });
+
+            return;
+        }
+
+
+        // STEP 3: Return all branches
+
+        res.status(200).json({
+            success: true,
+            message: "Branches fetched successfully",
+            total: branches.length,
+            data: branches
+        });
+
+
+    } catch (error) {
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to fetch branches"
+        });
+
+    }
+
+}

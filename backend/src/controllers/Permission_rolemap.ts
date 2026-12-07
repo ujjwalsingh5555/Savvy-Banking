@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import mongoose from "mongoose";
-import RolePermission from "../models/rolepermission.js";
+import RolePermission from "../models/Rolepermission.js";
 import Role from "../models/RoleModel.js";
 import Permission from "../models/Permission.js";
 

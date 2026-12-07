@@ -139,3 +139,43 @@ export async function register(req: Request, res: Response) {
     });
   }
 }
+
+export async function getRegisteredUsers(req: Request, res: Response) 
+{
+    try 
+    {
+        // 1. Fetch all registered users
+        const users = await User.find()
+            .select("-password")
+            .populate("roleId", "name");
+
+        // 2. Check users available or not
+        if (users.length === 0) 
+        {
+            res.status(200).json({
+                success: true,
+                message: "No registered users found",
+                total: 0,
+                data: [],
+            });
+            return;
+        }
+
+        // 3. Success response
+        res.status(200).json({
+            success: true,
+            message: "Registered users fetched successfully",
+            total: users.length,
+            data: users,
+        });
+    } 
+    catch (error) 
+    {
+        console.error("Get Registered Users Error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to fetch registered users",
+        });
+    }
+}
