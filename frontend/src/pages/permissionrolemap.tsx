@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import toast from "react-hot-toast";
-
 import {ShieldCheck,Save,RotateCcw,Check,Info,Sparkles,CircleCheck} from "lucide-react";
 import "./rolepermission.css";
 
@@ -144,25 +143,14 @@ export default function RolePermissionCreate() {
             finally {
 
                 if (!controller.signal.aborted) {
-
                     setPermissionsLoading(false);
-
                 }
-
             }
-
         }
-
-
         fetchPermissions();
-
-
         return function () {
-
             controller.abort();
-
         };
-
     }, []);
 
 
@@ -196,9 +184,7 @@ export default function RolePermissionCreate() {
     // =====================================
 
     function handlePermissionChange(permissionId: string,checked: boolean) 
-    
     {
-
         // STEP 1: Create empty array
         const permissionList: string[] = [];
         // STEP 2: Copy previously selected permissions
@@ -280,10 +266,10 @@ export default function RolePermissionCreate() {
             setLoading(true);
             // STEP 4: Loop through selected permissions
             for (let i = 0; i < selectedPermissions.length; i++)
-                 {
+                {
                 // Get permission ID
                 const permissionId = selectedPermissions[i];
-                // STEP 5: Call mapping API
+                 // STEP 5: Call mapping API
                 const response = await fetch(
                     `${API_URL}/api/Map-permission`,
                     {
@@ -292,11 +278,8 @@ export default function RolePermissionCreate() {
                             "Content-Type": "application/json"
                         },
                         body: JSON.stringify({
-
                             roleId: roleId,
-
                             permissionId: permissionId
-
                         })
 
                     }
@@ -343,16 +326,10 @@ export default function RolePermissionCreate() {
                 );
 
             }
-
-
-
             // STEP 11: Reset form
-
             resetForm();
-
-
-
-        } catch (error) {
+        } 
+        catch (error) {
 
             console.error(
                 "Role Permission Mapping Error:",
@@ -367,31 +344,17 @@ export default function RolePermissionCreate() {
 
         } finally {
 
-
             // Create empty array
-
             const remainingPermissions: string[] = [];
-
-
-
             // Keep only unprocessed permission IDs
-
             for (let i = 0; i < selectedPermissions.length; i++) {
-
-
                 const permissionId = selectedPermissions[i];
-
-
                 if (!completedIds.includes(permissionId)) {
-
                     remainingPermissions.push(permissionId);
 
                 }
 
             }
-
-
-
             setSelectedPermissions(remainingPermissions);
 
 

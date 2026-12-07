@@ -76,7 +76,7 @@ export default function AdminLayout()
               <NavLink to="/permission" className="dc-fav" onClick={closeOnMobile}><Star size={10} className="dc-fav-star" /><span className="dc-fav-icon"><CalendarDays size={16} /></span><span>Permission</span></NavLink>
               <NavLink to="/BranchCreate" className="dc-fav" onClick={closeOnMobile}><Star size={10} className="dc-fav-star" /><span className="dc-fav-icon"><BranchIcon  /></span><span>Create Branch</span></NavLink>
               <NavLink to="/permissionrolemap" className="dc-fav" onClick={closeOnMobile}><Star size={10} className="dc-fav-star" /><span className="dc-fav-icon"><Wallet size={16} /></span><span>Role Permission Map</span></NavLink>
-              <NavLink to="/doctors" className="dc-fav" onClick={closeOnMobile}><Star size={10} className="dc-fav-star" /><span className="dc-fav-icon"><Stethoscope size={16} /></span><span>Doctors</span></NavLink>
+              <NavLink to="/Emp-branch-map" className="dc-fav" onClick={closeOnMobile}><Star size={10} className="dc-fav-star" /><span className="dc-fav-icon"><Stethoscope size={16} /></span><span>Assign Branch</span></NavLink>
               </>)}
             </div>
           <button type="button" className="dc-view-less" onClick={toggleFavorites} aria-expanded={favoritesOpen}>

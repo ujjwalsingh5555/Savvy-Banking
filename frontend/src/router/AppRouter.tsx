@@ -11,6 +11,7 @@ import Role from "../pages/Role";
 import PermissionCreate from  "../pages/Permission"
 import BranchCreate from  "../pages/Branch-create"
 import RolePermissionCreate from "../pages/permissionrolemap"
+import Empbranchmapp from "../pages/Empbranchmapp"
 
 export default function AppRouter() {
   return (
@@ -72,8 +73,8 @@ export default function AppRouter() {
           {/* TRANSACTIONS */}
 
           <Route
-            path="/transactions"
-            element={<h1>Transactions</h1>}
+            path="/Emp-branch-map"
+            element={<Empbranchmapp/>}
           />
 
           {/* ROLES & PERMISSIONS */}

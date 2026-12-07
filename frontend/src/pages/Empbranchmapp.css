@@ -1,0 +1,391 @@
+
+/* =========================================
+   BRANCH ASSIGNMENT PAGE
+========================================= */
+
+.ba-page {
+    --ba-primary: #118568;
+    --ba-primary-dark: #0d6d55;
+    --ba-text: #203d37;
+    --ba-muted: #788981;
+    --ba-border: #e1e7e4;
+
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    font-family: inherit;
+    color: var(--ba-text);
+}
+
+.ba-page * {
+    box-sizing: border-box;
+}
+
+.ba-page h2,
+.ba-page h4,
+.ba-page p {
+    margin: 0;
+}
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.ba-card {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid var(--ba-border);
+    border-radius: 10px;
+}
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.ba-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--ba-border);
+}
+
+.ba-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: #e6f3ed;
+    color: var(--ba-primary);
+    border-radius: 8px;
+}
+
+.ba-header h2 {
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--ba-text);
+}
+
+.ba-header p {
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ba-muted);
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.ba-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+    align-items: start;
+}
+
+.ba-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 9px;
+}
+
+.ba-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #52675d;
+}
+
+.ba-field label span {
+    color: #d95353;
+}
+
+/* =========================================
+   SELECT DROPDOWN
+========================================= */
+
+.ba-field select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 10px 14px;
+    background: #ffffff;
+    border: 1px solid #dce4df;
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ba-text);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ba-field select:hover {
+    border-color: #b6c9be;
+}
+
+.ba-field select:focus {
+    border-color: var(--ba-primary);
+    box-shadow: 0 0 0 3px rgba(17, 133, 104, 0.09);
+}
+
+.ba-field select:disabled {
+    background: #f3f5f4;
+    cursor: not-allowed;
+}
+
+.ba-field select option {
+    background: #ffffff;
+    color: var(--ba-text);
+}
+
+/* =========================================
+   EMPLOYEE AND BRANCH PREVIEW
+========================================= */
+
+.ba-employee-details,
+.ba-branch-details {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px;
+    background: #f6f8f7;
+    border: 1px solid #e7ece8;
+    border-radius: 8px;
+}
+
+.ba-user-icon,
+.ba-branch-details > svg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #e0efe6;
+    color: var(--ba-primary);
+    border-radius: 9px;
+}
+
+.ba-branch-details > svg {
+    padding: 10px;
+}
+
+.ba-employee-details > div:last-child,
+.ba-branch-details > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.ba-employee-details h4,
+.ba-branch-details h4 {
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.5;
+    color: var(--ba-text);
+    overflow-wrap: anywhere;
+}
+
+.ba-employee-details p,
+.ba-branch-details p {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ba-muted);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   EMPLOYEE ROLE BADGE
+========================================= */
+
+.ba-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 5px 9px;
+    background: #dff1e6;
+    color: #17835b;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 5px;
+}
+
+.ba-role::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+/* =========================================
+   LOADING AND ERROR
+========================================= */
+
+.ba-loading {
+    margin-bottom: 20px;
+    padding: 14px;
+    background: #f0f7f3;
+    border: 1px solid #dcebe2;
+    border-radius: 7px;
+    font-size: 12px;
+    color: #527765;
+}
+
+.ba-error {
+    margin-bottom: 20px;
+    padding: 14px;
+    background: #fff1f1;
+    border: 1px solid #f0d4d4;
+    border-radius: 7px;
+    font-size: 12px;
+    color: #c45050;
+}
+
+/* =========================================
+   FORM FOOTER
+========================================= */
+
+.ba-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 20px;
+    margin-top: 24px;
+    background: #ffffff;
+    border: 1px solid var(--ba-border);
+    border-radius: 8px;
+}
+
+/* =========================================
+   COMMON BUTTON
+========================================= */
+
+.ba-reset-btn,
+.ba-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 18px;
+    border: 1px solid var(--ba-border);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* RESET BUTTON */
+
+.ba-reset-btn {
+    background: #ffffff;
+    color: var(--ba-primary);
+}
+
+.ba-reset-btn:hover {
+    background: #edf6f1;
+    border-color: #b9d9ca;
+}
+
+/* ASSIGN EMPLOYEE BUTTON */
+
+.ba-submit-btn {
+    min-width: 165px;
+    background: var(--ba-primary);
+    color: #ffffff;
+    border-color: var(--ba-primary);
+}
+
+.ba-submit-btn:hover {
+    background: var(--ba-primary-dark);
+    border-color: var(--ba-primary-dark);
+}
+
+.ba-submit-btn svg {
+    flex-shrink: 0;
+}
+
+.ba-page button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ba-page button:focus-visible {
+    outline: 3px solid #11856835;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLET
+========================================= */
+
+@media screen and (max-width: 1200px) {
+    .ba-card {
+        padding: 20px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media screen and (max-width: 720px) {
+
+    .ba-card {
+        padding: 16px;
+    }
+
+    .ba-body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .ba-header h2 {
+        font-size: 16px;
+    }
+
+    .ba-header p {
+        font-size: 12px;
+    }
+
+    .ba-footer {
+        padding: 12px;
+        flex-wrap: wrap;
+    }
+
+    .ba-reset-btn,
+    .ba-submit-btn {
+        font-size: 12px;
+        padding: 10px 14px;
+    }
+}
+
+@media screen and (max-width: 420px) {
+
+    .ba-footer {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ba-reset-btn,
+    .ba-submit-btn {
+        width: 100%;
+        min-width: 0;
+    }
+}
