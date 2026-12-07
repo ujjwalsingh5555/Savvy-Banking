@@ -94,7 +94,7 @@ export default function AdminLayout()
               <NavLink to="/permission" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Permission</span></NavLink>
               <NavLink to="/BranchCreate" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Create Branch</span></NavLink>
               <NavLink to="/permissionrolemap" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Role Permission Map</span></NavLink>
-              <NavLink to="/dashboards/accounting" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Accounting</span></NavLink>
+              <NavLink to="/Emp-branch-map" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Assign Branch</span></NavLink>
               <NavLink to="/dashboards/banking" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Banking</span></NavLink>
               <NavLink to="/dashboards/crypto-analytics" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Crypto Analytics</span></NavLink>
               <NavLink to="/dashboards/logistics" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Logistics</span></NavLink>
