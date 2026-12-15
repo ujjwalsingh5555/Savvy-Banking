@@ -95,7 +95,7 @@ export default function AdminLayout()
               <NavLink to="/BranchCreate" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Create Branch</span></NavLink>
               <NavLink to="/permissionrolemap" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Role Permission Map</span></NavLink>
               <NavLink to="/Emp-branch-map" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Assign Branch</span></NavLink>
-              <NavLink to="/dashboards/banking" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Banking</span></NavLink>
+              {/*<NavLink to="/dashboards/banking" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Banking</span></NavLink>
               <NavLink to="/dashboards/crypto-analytics" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Crypto Analytics</span></NavLink>
               <NavLink to="/dashboards/logistics" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Logistics</span></NavLink>
               <NavLink to="/dashboards/hospital-management" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Hospital Management</span></NavLink>
@@ -107,14 +107,14 @@ export default function AdminLayout()
               <NavLink to="/dashboards/travel-booking" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Travel & Booking</span></NavLink>
               <NavLink to="/dashboards/seo-analytics" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">SEO Analytics</span></NavLink>
               <NavLink to="/dashboards/crm" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">CRM</span></NavLink>
-              <NavLink to="/dashboards/hrm" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">HRM</span></NavLink>
+              <NavLink to="/dashboards/hrm" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">HRM</span></NavLink> */}
           </div> : null}
           <NavLink className="dc-menu-link" to="/applications" onClick={closeOnMobile}>
             <AppWindow size={14} /><span className="dc-menu-label">Applications</span><ChevronRight size={13} />
           </NavLink>
-          <div className="dc-section-heading">ECOMMERCE</div>
-          <NavLink to="/ecommerce/storefront" className="dc-menu-link" onClick={closeOnMobile}><ShoppingBag size={14} /><span className="dc-menu-label">Storefront</span></NavLink>
-          <NavLink to="/ecommerce/products" className="dc-menu-link" onClick={closeOnMobile}><Package size={14} /><span className="dc-menu-label">Products</span></NavLink>
+          <div className="dc-section-heading">Report</div>
+          <NavLink to="/branch-aign-report" className="dc-menu-link" onClick={closeOnMobile}><ShoppingBag size={14} /><span className="dc-menu-label">Branch-Wise-EMP</span></NavLink>
+          <NavLink to="/RoleReport" className="dc-menu-link" onClick={closeOnMobile}><Package size={14} /><span className="dc-menu-label">Role Reports</span></NavLink>
           <NavLink to="/ecommerce/orders" className="dc-menu-link" onClick={closeOnMobile}><ShoppingCart size={14} /><span className="dc-menu-label">Orders</span></NavLink>
           <NavLink to="/ecommerce/categories" className="dc-menu-link" onClick={closeOnMobile}><Layers size={14} /><span className="dc-menu-label">Categories</span></NavLink>
           <NavLink to="/ecommerce/reviews" className="dc-menu-link" onClick={closeOnMobile}><Star size={14} /><span className="dc-menu-label">Reviews</span></NavLink>

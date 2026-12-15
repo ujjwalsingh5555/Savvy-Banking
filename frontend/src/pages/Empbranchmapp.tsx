@@ -82,9 +82,12 @@ export default function BranchAssignment() {
                 setBranchesError(false);
 
                 const response = await fetch(
-                    `${API_URL}/api/get-branch`,
+                    `${API_URL}/api/List-branch`,
                     {
                         method: "GET",
+                        headers: {
+                            Authorization: "Bearer MicroBanking@2026"
+                        },
                         signal: controller.signal
                     }
                 );
@@ -144,9 +147,7 @@ export default function BranchAssignment() {
         }
 
         fetchBranches();
-
         return function () {
-
             controller.abort();
 
         };
@@ -366,7 +367,8 @@ export default function BranchAssignment() {
                 {
                     method: "POST",
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/json",
+                        Authorization: "Bearer MicroBanking@2026"
                     },
                     body: JSON.stringify(assignmentData)
                 }

@@ -195,7 +195,8 @@ export default function BranchCreate() {
                     method: "POST",
 
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/json",
+                        Authorization: "Bearer MicroBanking@2026"
                     },
 
                     body: JSON.stringify({

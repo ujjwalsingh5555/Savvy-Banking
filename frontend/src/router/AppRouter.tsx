@@ -6,12 +6,13 @@ import Signup from "../pages/Signup";
 import Login from "../pages/Login";
 // Admin Pages
 import Dashboard from "../pages/Dashboard";
-import Customers from "../pages/Customers";
 import Role from "../pages/Role";
-import PermissionCreate from  "../pages/Permission"
-import BranchCreate from  "../pages/Branch-create"
-import RolePermissionCreate from "../pages/permissionrolemap"
-import Empbranchmapp from "../pages/Empbranchmapp"
+import PermissionCreate from  "../pages/Permission";
+import BranchCreate from  "../pages/Branch-create";
+import RolePermissionCreate from "../pages/permissionrolemap";
+import Empbranchmapp from "../pages/Empbranchmapp";
+import BranchAssignmentReport from "../pages/branchreport";
+import RoleReport from "../pages/Rolereport";
 
 export default function AppRouter() {
   return (
@@ -80,8 +81,8 @@ export default function AppRouter() {
           {/* ROLES & PERMISSIONS */}
 
           <Route
-            path="/roles"
-            element={<Role />}
+            path="/branch-aign-report"
+            element={<BranchAssignmentReport/>}
           />
 
           <Route
@@ -99,8 +100,8 @@ export default function AppRouter() {
           {/* PROFILE */}
 
           <Route
-            path="/profile"
-            element={<h1>My Profile</h1>}
+            path="/RoleReport"
+            element={<RoleReport/>}
           />
 
         </Route>

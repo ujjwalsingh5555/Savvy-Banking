@@ -1,0 +1,365 @@
+/* =====================================
+   PAGE HEADING
+===================================== */
+
+.bar-page .rc-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+
+/* =====================================
+   SUMMARY CARDS
+===================================== */
+
+.bar-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.bar-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
+}
+
+.bar-summary-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.bar-summary-icon.blue {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.bar-summary-icon.green {
+    color: #059669;
+    background: #ecfdf5;
+}
+
+.bar-summary-icon.purple {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+.bar-summary-card p {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+    margin: 0 0 5px;
+}
+
+.bar-summary-card h2 {
+    font-size: 28px;
+    color: #0f172a;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.bar-summary-card small {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+
+/* =====================================
+   REPORT CARD
+===================================== */
+
+.bar-report-card {
+    min-width: 0;
+}
+
+.bar-record-count {
+    padding: 6px 12px;
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   SEARCH AND FILTER
+===================================== */
+
+.bar-filter-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+}
+
+.bar-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 13px;
+    border: 1px solid #dbe2ea;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #64748b;
+}
+
+.bar-search-box:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.bar-search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    min-width: 0;
+    font-size: 13px;
+    color: #334155;
+    font-family: inherit;
+}
+
+.bar-select {
+    min-width: 190px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #dbe2ea;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   REPORT TABLE
+===================================== */
+
+.bar-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.bar-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.bar-table thead {
+    background: #f8fafc;
+}
+
+.bar-table th {
+    padding: 15px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.bar-table td {
+    padding: 17px 18px;
+    font-size: 13px;
+    color: #475569;
+    border-bottom: 1px solid #edf2f7;
+    vertical-align: middle;
+}
+
+.bar-table th:first-child,
+.bar-table td:first-child {
+    width: 65px;
+    text-align: center;
+}
+
+.bar-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.bar-table tbody tr:hover {
+    background: #f8faff;
+}
+
+
+/* =====================================
+   EMPLOYEE INFORMATION
+===================================== */
+
+.bar-employee {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.bar-employee strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.bar-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 50%;
+}
+
+.bar-branch,
+.bar-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bar-branch svg,
+.bar-date svg {
+    flex-shrink: 0;
+    color: #94a3b8;
+}
+
+.bar-date {
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   TABLE FOOTER
+===================================== */
+
+.bar-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 18px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   LOADING AND EMPTY STATE
+===================================== */
+
+.bar-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    gap: 10px;
+    color: #64748b;
+}
+
+.bar-empty-state h3 {
+    font-size: 15px;
+    margin: 0;
+    color: #334155;
+}
+
+.bar-empty-state p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.bar-spin {
+    animation: bar-spin-animation 1s linear infinite;
+}
+
+@keyframes bar-spin-animation {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+.bar-info {
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .bar-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 720px) {
+
+    .bar-page .rc-page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bar-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .bar-summary-card {
+        padding: 18px;
+    }
+
+    .bar-filter-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bar-search-box {
+        flex: auto;
+    }
+
+    .bar-select {
+        width: 100%;
+    }
+
+    .bar-table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
