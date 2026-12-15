@@ -7,7 +7,6 @@ import Role from "../models/RoleModel.js";
 export async function register(req: Request, res: Response) {
   try {
     const body = req.body ?? {};
-
     const name = body.name;
     const email = body.email;
     const password = body.password;

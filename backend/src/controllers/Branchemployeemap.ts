@@ -136,3 +136,56 @@ export async function createBranchAssignment(req: Request,res: Response)
 // =====================================
 // BRANCH ASSIGNMENT CONTROLLER END
 // =====================================
+
+// =====================================
+// BRANCH GET CONTROLLER Start
+// =====================================
+// =====================================
+// BRANCH ASSIGNMENT REPORT START
+// =====================================
+
+export async function getBranchAssignmentReport(req: Request,res: Response)
+{
+    try
+    {
+        // STEP 1: Fetch all branch assignments
+        const assignments = await BranchAssignment
+            .find().populate<{ branchId: { branchName: string } | null }>("branchId","branchName")
+            .populate<{ employeeId: { name: string } | null }>("employeeId","name")
+            .sort({ createdAt: -1 });
+
+
+        // STEP 2: Check assignment records
+        if (assignments.length === 0)
+        {
+
+            return res.status(200).json({
+                success: true,
+                message: "No branch assignment found",
+                total: 0,
+                data: []
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Branch assignment report fetched successfully",
+            total: assignments.length,
+            data: assignments
+        });
+
+    }
+    catch (error)
+    {
+        console.error("Branch Assignment Report Error:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch branch assignment report"
+        });
+    }
+}
+
+// =====================================
+// BRANCH ASSIGNMENT REPORT END
+// =====================================
+

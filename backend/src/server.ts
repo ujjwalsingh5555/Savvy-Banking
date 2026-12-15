@@ -7,6 +7,7 @@ import authRoutes from "./routes/authRoutes.js";
 import router from "./routes/roleRoutes.js";
 import perroute from "./routes/Permission.js";
 import CreateBranch from "./routes/Branch.js";
+process.env.TZ = "Asia/Kolkata";
 const app = express();
 const PORT = Number(process.env.PORT ?? 5000);
 // Add security headers to responses.
@@ -25,6 +26,11 @@ app.get("/", (_req, res) => {
     message: "Micro-banking backend is running",
   });
 });
+  
+
+
+
+
 // Connect to MongoDB and then start the server.
 async function startServer() {
   try {
@@ -38,3 +44,4 @@ async function startServer() {
   }
 }
 startServer();
+console.log("Timezone:", process.env.TZ);
