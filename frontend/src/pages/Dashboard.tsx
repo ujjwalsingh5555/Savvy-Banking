@@ -29,7 +29,7 @@ import {
   Legend,
 } from "recharts";
 
-import "./Dashboard.css";
+import "../css/Dashboard.css";
 
 // Sample branch data
 const branches = [

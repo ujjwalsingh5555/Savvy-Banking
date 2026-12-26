@@ -12,13 +12,14 @@ import {
 
 // All sidebar links are written directly as static JSX. No arrays or .map().
 // One file contains Sidebar, styles and AdminLayout with <Outlet />.
-import "./AdminLayout.css";
+import "../css/AdminLayout.css";
 import BranchIcon from "../pages/branchicon"
 export default function AdminLayout() 
 {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [favoritesOpen, setFavoritesOpen] = useState(true);
   const [dashboardsOpen, setDashboardsOpen] = useState(true);
+  const [applicationsOpen, setApplicationsOpen] = useState(false);
 
   function closeOnMobile() {
     if (window.innerWidth <= 850) {
@@ -40,6 +41,10 @@ export default function AdminLayout()
 
   function toggleDashboards() {
     setDashboardsOpen(!dashboardsOpen);
+  }
+
+  function toggleApplications() {
+    setApplicationsOpen(!applicationsOpen);
   }
 
   function closeSidebar() {
@@ -78,6 +83,7 @@ export default function AdminLayout()
               <NavLink to="/permissionrolemap" className="dc-fav" onClick={closeOnMobile}><Star size={10} className="dc-fav-star" /><span className="dc-fav-icon"><Wallet size={16} /></span><span>Role Permission Map</span></NavLink>
               <NavLink to="/Emp-branch-map" className="dc-fav" onClick={closeOnMobile}><Star size={10} className="dc-fav-star" /><span className="dc-fav-icon"><Stethoscope size={16} /></span><span>Assign Branch</span></NavLink>
               </>)}
+              
             </div>
           <button type="button" className="dc-view-less" onClick={toggleFavorites} aria-expanded={favoritesOpen}>
             {favoritesOpen ? "View less" : "View all"} {favoritesOpen ? "⌄" : "⌃"}
@@ -95,6 +101,7 @@ export default function AdminLayout()
               <NavLink to="/BranchCreate" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Create Branch</span></NavLink>
               <NavLink to="/permissionrolemap" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Role Permission Map</span></NavLink>
               <NavLink to="/Emp-branch-map" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Assign Branch</span></NavLink>
+              <NavLink to="/Docmaster" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Create Document Type</span></NavLink>
               {/*<NavLink to="/dashboards/banking" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Banking</span></NavLink>
               <NavLink to="/dashboards/crypto-analytics" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Crypto Analytics</span></NavLink>
               <NavLink to="/dashboards/logistics" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Logistics</span></NavLink>
@@ -109,10 +116,15 @@ export default function AdminLayout()
               <NavLink to="/dashboards/crm" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">CRM</span></NavLink>
               <NavLink to="/dashboards/hrm" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">HRM</span></NavLink> */}
           </div> : null}
-          <NavLink className="dc-menu-link" to="/applications" onClick={closeOnMobile}>
-            <AppWindow size={14} /><span className="dc-menu-label">Applications</span><ChevronRight size={13} />
-          </NavLink>
+          <button type="button" className="dc-menu-toggle" onClick={toggleApplications} aria-expanded={applicationsOpen}>
+            <AppWindow size={14} /><span className="dc-menu-label">Applications</span>
+            <ChevronDown size={14} className={applicationsOpen ? "dc-menu-arrow" : "dc-menu-arrow rotated"} />
+          </button>
+          {applicationsOpen ? <div className="dc-submenu">
+            <NavLink to="/loans/create" className="dc-menu-link" onClick={closeOnMobile}><span className="dc-menu-label">Create Loan Account</span></NavLink>
+          </div> : null}
           <div className="dc-section-heading">Report</div>
+        
           <NavLink to="/branch-aign-report" className="dc-menu-link" onClick={closeOnMobile}><ShoppingBag size={14} /><span className="dc-menu-label">Branch-Wise-EMP</span></NavLink>
           <NavLink to="/RoleReport" className="dc-menu-link" onClick={closeOnMobile}><Package size={14} /><span className="dc-menu-label">Role Reports</span></NavLink>
           <NavLink to="/ecommerce/orders" className="dc-menu-link" onClick={closeOnMobile}><ShoppingCart size={14} /><span className="dc-menu-label">Orders</span></NavLink>

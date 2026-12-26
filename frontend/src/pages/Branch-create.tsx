@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import toast from "react-hot-toast";
 import {Landmark,Building2,MapPin,Contact,Save,RotateCcw,CircleCheck,Info} from "lucide-react";
-import "./Branch.css";
+import "../css/Branch.css";
 
 const API_URL = "http://localhost:5000";
 

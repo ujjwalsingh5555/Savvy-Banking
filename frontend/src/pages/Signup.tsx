@@ -19,7 +19,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 
-import "./Signup.css";
+import "../css/Signup.css";
 
 // Backend API URL
 const API_URL = "http://localhost:5000";

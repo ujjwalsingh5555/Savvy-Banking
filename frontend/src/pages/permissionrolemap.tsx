@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import toast from "react-hot-toast";
 import {ShieldCheck,Save,RotateCcw,Check,Info,Sparkles,CircleCheck} from "lucide-react";
-import "./rolepermission.css";
+import "../css/rolepermission.css";
 
 const API_URL = "http://localhost:5000";
 

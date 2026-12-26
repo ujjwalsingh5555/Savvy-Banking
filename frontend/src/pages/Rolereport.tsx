@@ -14,8 +14,8 @@ import {
 
 // EXISTING CSS FILES
 
-import "./Role.css";
-import "./Empbranchmapp.css";
+import "../css/Role.css";
+import "../css/Empbranchmapp.css";
 
 
 // =====================================
@@ -588,7 +588,6 @@ export default function RoleReport() {
                 ===================================== */}
 
                 {!loading && error && (
-
                     <div className="ba-error">
 
                         {error}
@@ -597,13 +596,10 @@ export default function RoleReport() {
 
                 )}
 
-
                 {/* =====================================
                     ROLE REPORT TABLE
                 ===================================== */}
-
                 {!loading && !error && (
-
                     <div
                         style={{
                             width: "100%",
@@ -612,7 +608,6 @@ export default function RoleReport() {
                             borderRadius: "8px"
                         }}
                     >
-
                         <table
                             style={{
                                 width: "100%",
@@ -622,7 +617,6 @@ export default function RoleReport() {
                                 whiteSpace: "nowrap"
                             }}
                         >
-
                             {/* TABLE HEADER */}
 
                             <thead
@@ -631,9 +625,7 @@ export default function RoleReport() {
                                     color: "#203d37"
                                 }}
                             >
-
                                 <tr>
-
                                     {[
                                         "S.No.",
                                         "Role Name",
@@ -656,26 +648,17 @@ export default function RoleReport() {
                                             >
 
                                                 {heading}
-
                                             </th>
-
                                         );
 
                                     })}
-
                                 </tr>
-
                             </thead>
 
-
                             {/* TABLE BODY */}
-
                             <tbody>
-
                                 {filteredRoles.length === 0 ? (
-
                                     <tr>
-
                                         <td
                                             colSpan={6}
                                             style={{
@@ -716,16 +699,12 @@ export default function RoleReport() {
                                                     {/* SERIAL NUMBER */}
 
                                                     <td style={{ padding: "15px" }}>
-
                                                         {index + 1}
-
                                                     </td>
 
 
                                                     {/* ROLE NAME */}
-
                                                     <td style={{ padding: "15px" }}>
-
                                                         <div
                                                             style={{
                                                                 display: "flex",
@@ -733,7 +712,6 @@ export default function RoleReport() {
                                                                 gap: "8px"
                                                             }}
                                                         >
-
                                                             <ShieldCheck
                                                                 size={17}
                                                                 color="#118568"

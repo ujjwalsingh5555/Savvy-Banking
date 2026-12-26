@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Toaster, toast } from "react-hot-toast";
 import type { Toast } from "react-hot-toast";
 
-import "./Toastersetting.css";
+import "../css/Toastersetting.css";
 
 const TOAST_TIME = 4000;
 

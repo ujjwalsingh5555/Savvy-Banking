@@ -13,6 +13,8 @@ import RolePermissionCreate from "../pages/permissionrolemap";
 import Empbranchmapp from "../pages/Empbranchmapp";
 import BranchAssignmentReport from "../pages/branchreport";
 import RoleReport from "../pages/Rolereport";
+import Docmaster from "../pages/Doccreate.js";
+import Createcustomers from "../pages/Createcustomer.js";
 
 export default function AppRouter() {
   return (
@@ -103,17 +105,27 @@ export default function AppRouter() {
             path="/RoleReport"
             element={<RoleReport/>}
           />
+          <Route
+          path="/Docmaster"
+          element={<Docmaster/>}
+        />
+        <Route
+          path="/createcustomer"
+          element={<Createcustomers/>}
+        />
 
         </Route>
+
+      
 
         {/* =====================================
             UNKNOWN ROUTE
         ===================================== */}
 
-        <Route
-          path="*"
-          element={<Navigate to="/dashboard" replace />}
-        />
+        {/* <Route
+          path="/Docmaster"
+          element={<Docmaster/>}
+        /> */}
 
       </Routes>
     </BrowserRouter>

@@ -15,7 +15,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 
-import "./Login.css";
+import "../css/Login.css";
 
 export default function Login() {
   const navigate = useNavigate();

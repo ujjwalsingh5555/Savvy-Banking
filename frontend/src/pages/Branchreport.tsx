@@ -12,8 +12,8 @@ import {
     Info
 } from "lucide-react";
 
-import "./Role.css";
-import "./Branchreport.css";
+import "../css/Role.css";
+import "../css/Branchreport.css";
 
 
 // =====================================

@@ -14,7 +14,7 @@ import {
   FileText,
 } from "lucide-react";
 
-import "./Role.css";
+import "../css/Role.css";
 
 export default function RoleCreate() {
   const navigate = useNavigate();

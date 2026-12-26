@@ -14,35 +14,25 @@ import {
   RotateCcw,
   FileText,
 } from "lucide-react";
-
-import "./Role.css";
-
+import "../css/Role.css";
 export default function PermissionCreate() {
-
   const navigate = useNavigate();
-
   // =====================================
   // STATE MANAGEMENT START
   // =====================================
-
   const [name, setName] = useState("");
   const [code, setCode] = useState("");
   const [module, setModule] = useState("");
   const [description, setDescription] = useState("");
   const [isActive, setIsActive] = useState(true);
   const [loading, setLoading] = useState(false);
-
   // =====================================
   // STATE MANAGEMENT END
   // =====================================
-
-
   // =====================================
   // RESET FORM
   // =====================================
-
   function resetForm() {
-
     setName("");
     setCode("");
     setModule("");
@@ -50,8 +40,6 @@ export default function PermissionCreate() {
     setIsActive(true);
 
   }
-
-
   // =====================================
   // CREATE PERMISSION API START
   // =====================================

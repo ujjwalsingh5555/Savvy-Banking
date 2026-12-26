@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Building2, UserRound, UserPlus } from "lucide-react";
 import toast from "react-hot-toast";
-import "./Empbranchmapp.css";
+import "../css/Empbranchmapp.css";
 const API_URL = "http://localhost:5000";
 
 // =====================================
@@ -63,24 +63,17 @@ export default function BranchAssignment() {
     // =====================================
     // FORM LOADING STATE
     // =====================================
-
     const [loading, setLoading] = useState(false);
-
     // =====================================
     // FETCH BRANCH API START
     // =====================================
 
     useEffect(function () {
-
         const controller = new AbortController();
-
         async function fetchBranches() {
-
             try {
-
                 setBranchesLoading(true);
                 setBranchesError(false);
-
                 const response = await fetch(
                     `${API_URL}/api/List-branch`,
                     {
@@ -93,65 +86,45 @@ export default function BranchAssignment() {
                 );
 
                 const data = await response.json();
-
                 if (!response.ok) {
                     throw new Error("Unable to fetch branches");
                 }
-
                 if (!Array.isArray(data.data)) {
                     throw new Error("Invalid branch data");
                 }
-
                 // Create empty branch array
-
                 const activeBranches: Branch[] = [];
-
                 // Store only active branches
-
                 for (let i = 0; i < data.data.length; i++) {
-
                     if (data.data[i].isActive === true) {
-
                         activeBranches.push(data.data[i]);
 
                     }
-
                 }
-
                 setBranches(activeBranches);
 
             }
             catch (error) {
-
                 if (controller.signal.aborted) {
                     return;
                 }
-
                 console.error("Branch Fetch Error:", error);
-
                 setBranchesError(true);
-
                 toast.error("Unable to load branches");
 
             }
             finally {
-
                 if (!controller.signal.aborted) {
-
                     setBranchesLoading(false);
 
                 }
-
             }
-
         }
-
         fetchBranches();
         return function () {
             controller.abort();
 
         };
-
     }, []);
 
     // =====================================
@@ -166,7 +139,6 @@ export default function BranchAssignment() {
     useEffect(function () {
 
         const controller = new AbortController();
-
         async function fetchEmployees() {
 
             try {
@@ -286,9 +258,7 @@ export default function BranchAssignment() {
     for (let i = 0; i < branches.length; i++) {
 
         if (branches[i]._id === branchId) {
-
             selectedBranch = branches[i];
-
             break;
 
         }
@@ -349,9 +319,7 @@ export default function BranchAssignment() {
         // STEP 3: Create assignment object
 
         const assignmentData = {
-
             branchId: branchId,
-
             employeeId: employeeId
 
         };
@@ -470,36 +438,26 @@ export default function BranchAssignment() {
                 {/* FORM START */}
 
                 <form onSubmit={handleCreateAssignment}>
-
                     <div className="ba-body">
-
                         {/* BRANCH DROPDOWN */}
-
                         <div className="ba-field">
-
                             <label htmlFor="branchId">
-
                                 Select Branch
                                 <span> *</span>
-
                             </label>
-
                             <select
                                 id="branchId"
                                 name="branchId"
                                 value={branchId}
                                 disabled={dataLoading || dataError || loading}
                                 onChange={function (event) {
-
                                     setBranchId(event.target.value);
 
                                 }}
                             >
-
                                 <option value="">
                                     Select Branch
                                 </option>
-
                                 {branches.map(function (branch) {
 
                                     return (

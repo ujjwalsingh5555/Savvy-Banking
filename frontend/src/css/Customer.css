@@ -1,0 +1,329 @@
+/* =========================================
+   CUSTOMER CREATE PAGE
+   Existing green / white theme
+========================================= */
+
+.cc-page {
+  --cc-primary: #118568;
+  --cc-primary-dark: #0d6d55;
+  --cc-text: #203d37;
+  --cc-muted: #788981;
+  --cc-border: #e1e7e4;
+  --cc-white: #ffffff;
+  --cc-background: #f3f6f5;
+  --cc-danger: #cb5555;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--cc-text);
+  font-family: inherit;
+  container-type: inline-size;
+}
+
+.cc-page *,
+.cc-page *::before,
+.cc-page *::after {
+  box-sizing: border-box;
+}
+
+.cc-page h1,
+.cc-page h2,
+.cc-page p {
+  margin: 0;
+}
+
+/* Page Heading */
+
+.cc-page .cc-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.cc-page .cc-page-heading h1 {
+  font-size: 27px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--cc-text);
+}
+
+.cc-page .cc-required-note {
+  font-size: 12px;
+  color: #52675d;
+  line-height: 1.5;
+}
+
+.cc-page .cc-required-note span,
+.cc-page .cc-required {
+  color: var(--cc-danger);
+  font-weight: 650;
+}
+
+/* Form Sections */
+
+.cc-page .cc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.cc-page .cc-card {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  background: var(--cc-white);
+  border: 1px solid var(--cc-border);
+  border-radius: 10px;
+}
+
+.cc-page .cc-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 0 0 15px;
+  border-bottom: 1px solid var(--cc-border);
+}
+
+.cc-page .cc-card-heading::before {
+  display: block;
+  width: 4px;
+  height: 19px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background: var(--cc-primary);
+  content: "";
+}
+
+.cc-page .cc-card-heading h2 {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 650;
+  color: var(--cc-text);
+}
+
+/* Form Grid */
+
+.cc-page .cc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px 20px;
+}
+
+.cc-page .cc-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cc-page .cc-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+}
+
+.cc-page .cc-field--wide {
+  grid-column: span 2;
+}
+
+.cc-page .cc-field > label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #52675d;
+  overflow-wrap: anywhere;
+}
+
+/* Inputs */
+
+.cc-page .cc-field input,
+.cc-page .cc-field select,
+.cc-page .cc-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #dce4df;
+  border-radius: 7px;
+  outline: none;
+  background: var(--cc-white);
+  color: var(--cc-text);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cc-page .cc-field input,
+.cc-page .cc-field select {
+  height: 44px;
+}
+
+.cc-page .cc-field select {
+  padding-right: 28px;
+  cursor: pointer;
+}
+
+.cc-page .cc-field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.cc-page .cc-field input::placeholder,
+.cc-page .cc-field textarea::placeholder {
+  font-size: 13px;
+  color: #788981;
+}
+
+.cc-page .cc-field input:hover,
+.cc-page .cc-field select:hover,
+.cc-page .cc-field textarea:hover {
+  border-color: #b6c9be;
+}
+
+.cc-page .cc-field input:focus,
+.cc-page .cc-field select:focus,
+.cc-page .cc-field textarea:focus {
+  border-color: var(--cc-primary);
+  box-shadow: 0 0 0 3px rgba(17, 133, 104, 0.09);
+}
+
+.cc-page .cc-field input:disabled,
+.cc-page .cc-field select:disabled,
+.cc-page .cc-field textarea:disabled {
+  background: #f3f5f4;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* Form Actions */
+
+.cc-page .cc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--cc-white);
+  border: 1px solid var(--cc-border);
+  border-radius: 10px;
+}
+
+.cc-page .cc-reset-btn,
+.cc-page .cc-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 21px;
+  border: 1px solid var(--cc-border);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.cc-page .cc-reset-btn {
+  min-width: 94px;
+  background: var(--cc-white);
+  color: var(--cc-primary);
+}
+
+.cc-page .cc-reset-btn:hover:not(:disabled) {
+  background: #edf6f1;
+  border-color: #b9d9ca;
+}
+
+.cc-page .cc-submit-btn {
+  min-width: 155px;
+  background: var(--cc-primary);
+  border-color: var(--cc-primary);
+  color: var(--cc-white);
+}
+
+.cc-page .cc-submit-btn:hover:not(:disabled) {
+  background: var(--cc-primary-dark);
+  border-color: var(--cc-primary-dark);
+}
+
+.cc-page button:focus-visible {
+  outline: 3px solid #11856835;
+  outline-offset: 3px;
+}
+
+.cc-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+
+@container (max-width: 920px) {
+  .cc-page .cc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cc-page .cc-field--wide {
+    grid-column: auto;
+  }
+}
+
+@container (max-width: 560px) {
+  .cc-page .cc-page-heading {
+    margin-bottom: 18px;
+    align-items: flex-start;
+  }
+
+  .cc-page .cc-page-heading h1 {
+    font-size: 23px;
+  }
+
+  .cc-page .cc-card {
+    padding: 16px;
+  }
+
+  .cc-page .cc-card-heading {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+  }
+
+  .cc-page .cc-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .cc-page .cc-field--wide {
+    grid-column: auto;
+  }
+
+  .cc-page .cc-field input,
+  .cc-page .cc-field select,
+  .cc-page .cc-field textarea {
+    font-size: 16px;
+  }
+
+  .cc-page .cc-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .cc-page .cc-reset-btn,
+  .cc-page .cc-submit-btn {
+    min-width: 0;
+    padding: 10px 12px;
+  }
+}
