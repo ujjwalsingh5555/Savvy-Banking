@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 import type { Request, Response } from "express";
-
 import Role from "../models/RoleModel.js";
 
 // Create role.

@@ -7,6 +7,8 @@ import authRoutes from "./routes/authRoutes.js";
 import router from "./routes/roleRoutes.js";
 import perroute from "./routes/Permission.js";
 import CreateBranch from "./routes/Branch.js";
+import Document from "./routes/Document.js";
+import customercreate from "./routes/customercrete.js";
 process.env.TZ = "Asia/Kolkata";
 const app = express();
 const PORT = Number(process.env.PORT ?? 5000);
@@ -20,6 +22,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api",perroute);
 app.use("/api", router);
 app.use("/api", CreateBranch);
+app.use("/api", Document);
+app.use("/api", customercreate);
 app.get("/", (_req, res) => {
   res.status(200).json({
     success: true,
